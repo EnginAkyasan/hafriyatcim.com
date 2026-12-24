@@ -746,6 +746,24 @@ updateMarkalar('kepce');
 updateFiyatPlaceholder();
 document.getElementById('baslamaTarihi').value=new Date().toISOString().split('T')[0];
 
+
+/* Ana sayfadaki kazı hesabından gelindiyse formu ölçülerle doldur. */
+(function kaziPlaniniUygula(){
+  let plan=null;
+  try{ plan=JSON.parse(sessionStorage.getItem('kaziPlani')||'null'); }catch(e){}
+  if(!plan||new URLSearchParams(location.search).get('kaynak')!=='kazi') return;
+  const sayi=v=>{ const n=Number(v); return isFinite(n)&&n>0?n:null; };
+  const en=sayi(plan.en),boy=sayi(plan.boy),der=sayi(plan.der),hacim=sayi(plan.hacim),sefer=sayi(plan.sefer);
+  if(!en||!boy||!der||!hacim) return;
+  selectTipo('TALEP');
+  const pill=document.querySelector('.arac-pill[data-arac="'+(plan.arac==='beko'?'beko':'kepce')+'"]');
+  if(pill) selectArac(pill.dataset.arac,pill);
+  const yuk={kum:'kum',toprak:'toprak',kil:'hafriyat',kaya:'kaya'}[plan.zemin]; if(yuk) document.getElementById('yukTuru').value=yuk;
+  const tr=n=>n.toLocaleString('tr-TR');
+  document.getElementById('ilanBaslik').value=tr(hacim)+' m³ temel kazısı ve hafriyat nakli';
+  document.getElementById('aciklama').value='Kazı ölçüsü: '+tr(en)+' x '+tr(boy)+' m, derinlik '+tr(der)+' m. Yerinde '+tr(hacim)+' m³'+(sefer?', yaklaşık '+tr(sefer)+' kamyon seferi.':'.');
+  document.getElementById('miktar').value=hacim; document.getElementById('birim').value='m3';
+})();
 </script>
 </body>
 </html>

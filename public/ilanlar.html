@@ -374,6 +374,17 @@
     document.getElementById('loginBtn').href = 'dashboard.html';
   }
 
+  // ─── Bağlantıdan gelen kategori (?arac=kepce) ───
+  {
+    const arac = new URLSearchParams(location.search).get('arac');
+    const pill = [...document.querySelectorAll('.cat-pill')].find(b => (b.getAttribute('onclick') || '').includes(`'${arac}'`));
+    if (arac && pill) {
+      state.arac_tipi = arac;
+      document.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
+      pill.classList.add('active');
+    }
+  }
+
   // ─── Filter setters ───
   function setCategory(cat, btn) {
     state.arac_tipi = cat;
@@ -414,8 +425,7 @@
   });
 
   // ─── Load ───
-  const API_BASE = ['localhost','127.0.0.1'].includes(location.hostname)
-    ? 'http://localhost:5050/api' : '/api';
+  // API_BASE api.js içinde tanımlı
 
   async function load() {
     document.getElementById('cardsContainer').innerHTML = [1,2,3,4,5,6].map(() => '<div class="skeleton-card"></div>').join('');
