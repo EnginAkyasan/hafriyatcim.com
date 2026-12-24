@@ -1,220 +1,24 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>İptal ve İade Politikası — hafriyatcim.com</title>
-  <meta name="description" content="hafriyatcim.com İptal ve İade Politikası — eşleşme komisyonu iadesi, tırcı gelme koşulları, iyzico iade süreci ve 6502 Sayılı TKHK kapsamındaki haklarınız.">
-  <link rel="icon" href="logo.png" type="image/png">
-  <link rel="stylesheet" href="styles.css">
-  <style>
-    .legal-page { max-width: 820px; margin: 0 auto; padding: 3rem 5%; }
-    .legal-page h1 { font-size: 2rem; margin-bottom: 0.5rem; }
-    .legal-page h2 { font-size: 1.2rem; color: #D4A017; margin: 2rem 0 0.75rem; }
-    .legal-page p, .legal-page li { color: #6B6952; line-height: 1.8; margin-bottom: 0.75rem; }
-    .legal-page ul { padding-left: 1.5rem; }
-    .legal-page .meta { font-size: 0.82rem; color: #9B9A88; margin-bottom: 3rem; }
-
-    /* Durum tablosu */
-    .durum-tablosu {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 1.25rem 0 0.5rem;
-      font-size: 0.85rem;
-    }
-
-    .durum-tablosu thead th {
-      text-align: left;
-      padding: 10px 14px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: #9B9A88;
-      border-bottom: 1px solid #E5E3D8;
-    }
-
-    .durum-tablosu tbody td {
-      padding: 12px 14px;
-      border-bottom: 1px solid #E5E3D8;
-      vertical-align: middle;
-      color: #6B6952;
-      line-height: 1.6;
-    }
-
-    .durum-tablosu tbody tr:last-child td { border-bottom: none; }
-    .durum-tablosu tbody tr:hover td { background: rgba(245,197,24,0.04); }
-
-    .durum-yesil {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: rgba(21, 128, 61, 0.08);
-      color: #15803D;
-      border: 1px solid rgba(21,128,61,0.2);
-      border-radius: 6px;
-      padding: 3px 9px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .durum-yari {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: rgba(245, 197, 24, 0.10);
-      color: #92700A;
-      border: 1px solid rgba(245,197,24,0.25);
-      border-radius: 6px;
-      padding: 3px 9px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .durum-hayir {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: rgba(239, 68, 68, 0.1);
-      color: #ef4444;
-      border: 1px solid rgba(239,68,68,0.2);
-      border-radius: 6px;
-      padding: 3px 9px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    /* Bilgi kutuları */
-    .info-box {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.875rem;
-      border-radius: 12px;
-      padding: 1.1rem 1.25rem;
-      margin: 1.25rem 0;
-    }
-
-    .info-box-icon { font-size: 1.15rem; flex-shrink: 0; margin-top: 1px; }
-    .info-box p { font-size: 0.85rem; color: #6B6952; margin: 0; line-height: 1.7; }
-    .info-box strong { color: #0D0C08; }
-
-    .info-box.mavi {
-      background: rgba(59, 130, 246, 0.06);
-      border: 1px solid rgba(59, 130, 246, 0.18);
-    }
-
-    .info-box.yesil {
-      background: rgba(34, 197, 94, 0.06);
-      border: 1px solid rgba(34, 197, 94, 0.18);
-    }
-
-    .info-box.turuncu {
-      background: rgba(245, 197, 24, 0.06);
-      border: 1px solid rgba(245, 197, 24, 0.22);
-    }
-
-    .info-box.kirmizi {
-      background: rgba(239, 68, 68, 0.05);
-      border: 1px solid rgba(239, 68, 68, 0.15);
-    }
-
-    /* Adım listesi */
-    .adim-listesi {
-      list-style: none;
-      padding: 0;
-      margin: 1rem 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .adim-listesi li {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.875rem;
-      color: #6B6952;
-      font-size: 0.875rem;
-      line-height: 1.65;
-      margin-bottom: 0;
-    }
-
-    .adim-no {
-      min-width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: rgba(245, 197, 24, 0.12);
-      border: 1px solid rgba(245, 197, 24, 0.30);
-      color: #92700A;
-      font-size: 0.7rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-
-    /* Komisyon özeti kutusu */
-    .komisyon-ozet {
-      background: rgba(245, 197, 24, 0.04);
-      border: 1px solid rgba(245, 197, 24, 0.18);
-      border-radius: 14px;
-      padding: 1.5rem;
-      margin: 1.25rem 0;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-    }
-
-    .komisyon-ozet-item { }
-    .komisyon-ozet-item .ko-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: #9B9A88;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      margin-bottom: 4px;
-    }
-    .komisyon-ozet-item .ko-val {
-      font-size: 1.1rem;
-      font-weight: 900;
-      color: #D4A017;
-      letter-spacing: -0.02em;
-    }
-    .komisyon-ozet-item .ko-acik {
-      font-size: 0.78rem;
-      color: #6B6952;
-      margin-top: 3px;
-      line-height: 1.5;
-    }
-
-    @media (max-width: 600px) {
-      .komisyon-ozet { grid-template-columns: 1fr; }
-      .durum-tablosu { font-size: 0.8rem; }
-      .durum-tablosu thead th,
-      .durum-tablosu tbody td { padding: 9px 10px; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>İptal ve İade Politikası | hafriyatcim.com</title>
+<meta name="description" content="hafriyatcim.com İptal ve İade Politikası — eşleşme komisyonu iadesi, tırcı gelme koşulları, iyzico iade süreci ve 6502 Sayılı TKHK kapsamındaki haklarınız.">
+<link rel="canonical" href="https://hafriyatcim.com/iptal-iade.html">
+<meta name="theme-color" content="#0e0907">
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<link rel="stylesheet" href="css/ortak.css">
 </head>
-<body>
+<body class="icsayfa">
+<main><section class="bant ince"><div class="ic"><h1>İptal ve İade Politikası</h1></div></section>
+<div class="ic govde"><article class="kutu metin">
 
-<!-- NAVBAR -->
-<nav class="navbar">
-  <div class="logo">
-    <a href="index.html" style="color:inherit;text-decoration:none;display:flex;align-items:center;gap:8px;">
-      <img src="logo.png" alt="hafriyatcim.com" class="logo-img">
-      hafriyatcim<span class="highlight">.com</span>
-    </a>
-  </div>
-</nav>
-
-<!-- İÇERİK -->
-<main class="legal-page">
-
-  <h1>İptal ve İade Politikası</h1>
+  
   <p class="meta">
     Son güncelleme: 22 Haziran 2026 &nbsp;·&nbsp;
     6502 Sayılı Tüketicinin Korunması Hakkında Kanun kapsamında hazırlanmıştır.
@@ -225,7 +29,7 @@
     <p>
       Bu politika, <strong>[ŞİRKET ADI]</strong> tarafından işletilen hafriyatcim.com platformunun
       komisyon ücretlerine ilişkin iptal ve iade koşullarını düzenler.
-      Sorularınız için: <a href="mailto:info@hafriyatcim.com" style="color:#60a5fa;">info@hafriyatcim.com</a>
+      Sorularınız için: <a href="mailto:info@hafriyatcim.com">info@hafriyatcim.com</a>
     </p>
   </div>
 
@@ -267,8 +71,8 @@
     Aşağıdaki tablo olası senaryoları özetler:
   </p>
 
-  <div style="overflow-x:auto;">
-    <table class="durum-tablosu">
+  <div>
+    <div class="tablo"><table class="durum-tablosu">
       <thead>
         <tr>
           <th>Durum</th>
@@ -290,7 +94,7 @@
         <tr>
           <td>Eşleşme onaylandı, ödeme yapıldı, taşıma başlamadı</td>
           <td><span class="durum-yari">⚠ Kısmi</span></td>
-          <td>Komisyonun <strong style="color:#0D0C08;">%50'si</strong> iade edilir</td>
+          <td>Komisyonun <strong>%50'si</strong> iade edilir</td>
         </tr>
         <tr>
           <td>Taşıma başladı (araç yüklendi / yola çıktı)</td>
@@ -303,7 +107,7 @@
           <td>İade yapılmaz</td>
         </tr>
       </tbody>
-    </table>
+    </table></div>
   </div>
 
   <div class="info-box turuncu">
@@ -321,15 +125,15 @@
     Aşağıdaki özel durumlarda iade talepleri değerlendirilir:
   </p>
 
-  <h2 style="color:#0D0C08;font-size:1rem;margin-top:1.5rem;">2.1. Tırcı Gelmezse</h2>
+  <h2>2.1. Tırcı Gelmezse</h2>
   <p>
     Eşleşme onaylanmış ve ödeme tamamlanmış olmasına rağmen tır sahibi belirlenen
     saatte ve yerde görünmezse, müşterinin ödediği platform komisyonu
-    <strong style="color:#0D0C08;">5 iş günü içinde</strong> ödeme yapılan karta tam olarak iade edilir.
+    <strong>5 iş günü içinde</strong> ödeme yapılan karta tam olarak iade edilir.
     Tır sahibinin komisyonu iade edilmez ve hesabı uyarı puanı alır.
   </p>
 
-  <h2 style="color:#0D0C08;font-size:1rem;margin-top:1.5rem;">2.2. Yük Hasarı</h2>
+  <h2>2.2. Yük Hasarı</h2>
   <p>
     Taşıma sırasında oluşan yük hasarları hafriyatcim.com platformunun sorumluluğunda
     değildir. Sigorta yükümlülüğü tamamen taraflar arasındadır.
@@ -346,14 +150,14 @@
     </p>
   </div>
 
-  <h2 style="color:#0D0C08;font-size:1rem;margin-top:1.5rem;">2.3. Teknik Hata Nedeniyle Çift Ödeme</h2>
+  <h2>2.3. Teknik Hata Nedeniyle Çift Ödeme</h2>
   <p>
     Platform veya iyzico altyapısında oluşan teknik bir hata sonucu aynı işlem için
-    birden fazla ödeme alınmışsa, fazladan alınan tutar <strong style="color:#0D0C08;">3 iş günü içinde</strong>
+    birden fazla ödeme alınmışsa, fazladan alınan tutar <strong>3 iş günü içinde</strong>
     tam olarak iade edilir. Bu tür durumları info@hafriyatcim.com adresine bildirmeniz yeterlidir.
   </p>
 
-  <h2 style="color:#0D0C08;font-size:1rem;margin-top:1.5rem;">2.4. Sahte İlan Tespiti</h2>
+  <h2>2.4. Sahte İlan Tespiti</h2>
   <p>
     Platformun güvenlik birimleri veya kullanıcı şikayetleri üzerine bir ilanın sahte
     olduğu tespit edilirse:
@@ -374,9 +178,9 @@
     <li>
       <span class="adim-no">1</span>
       <span>
-        <strong style="color:#0D0C08;">Talep oluşturun:</strong>
-        <a href="iletisim.html" style="color:#D4A017;">İletişim formu</a> üzerinden veya
-        <a href="mailto:info@hafriyatcim.com" style="color:#D4A017;">info@hafriyatcim.com</a>
+        <strong>Talep oluşturun:</strong>
+        <a href="iletisim.html">İletişim formu</a> üzerinden veya
+        <a href="mailto:info@hafriyatcim.com">info@hafriyatcim.com</a>
         adresine e-posta göndererek talebinizi iletiniz.
         E-postanızda sipariş numaranızı ve iade nedeninizi belirtiniz.
       </span>
@@ -384,7 +188,7 @@
     <li>
       <span class="adim-no">2</span>
       <span>
-        <strong style="color:#0D0C08;">Değerlendirme:</strong>
+        <strong>Değerlendirme:</strong>
         Destek ekibimiz talebinizi en geç 2 iş günü içinde inceleyerek size
         sonucu e-posta ile bildirir.
       </span>
@@ -392,9 +196,9 @@
     <li>
       <span class="adim-no">3</span>
       <span>
-        <strong style="color:#0D0C08;">İade işlemi:</strong>
+        <strong>İade işlemi:</strong>
         Onaylanan iade, iyzico altyapısı üzerinden başlatılır.
-        Tutar ödemenin yapıldığı kredi/banka kartına <strong style="color:#0D0C08;">5–10 iş günü</strong>
+        Tutar ödemenin yapıldığı kredi/banka kartına <strong>5–10 iş günü</strong>
         içinde yansır (bankanın işlem süresine bağlı olarak değişebilir).
       </span>
     </li>
@@ -416,18 +220,18 @@
   </p>
   <ul>
     <li>
-      <strong style="color:#0D0C08;">İlk adım — Platform müdahalesi:</strong>
+      <strong>İlk adım — Platform müdahalesi:</strong>
       Taraflar arasındaki uyuşmazlık önce hafriyatcim.com destek ekibine iletilir.
       Destek ekibi 5 iş günü içinde arabuluculuk yapar ve çözüm önerisi sunar.
     </li>
     <li>
-      <strong style="color:#0D0C08;">İkinci adım — Tüketici Hakem Heyeti:</strong>
+      <strong>İkinci adım — Tüketici Hakem Heyeti:</strong>
       Platform müdahalesi çözüm sağlamazsa, 6502 Sayılı Tüketicinin Korunması
-      Hakkında Kanun kapsamında <strong style="color:#0D0C08;">Tüketici Hakem Heyeti</strong>'ne
-      veya <strong style="color:#0D0C08;">Tüketici Mahkemesi</strong>'ne başvurabilirsiniz.
+      Hakkında Kanun kapsamında <strong>Tüketici Hakem Heyeti</strong>'ne
+      veya <strong>Tüketici Mahkemesi</strong>'ne başvurabilirsiniz.
     </li>
     <li>
-      <strong style="color:#0D0C08;">Yetkili mahkeme:</strong>
+      <strong>Yetkili mahkeme:</strong>
       Bu politikadan doğan uyuşmazlıklarda İstanbul mahkemeleri ve icra daireleri
       yetkili ve görevlidir.
     </li>
@@ -436,7 +240,7 @@
   <!-- ─── 5. 6502 SAYILI TKHK ─── -->
   <h2>5. Tüketici Hakları — 6502 Sayılı TKHK</h2>
 
-  <h2 style="color:#0D0C08;font-size:1rem;margin-top:1.5rem;">5.1. Dijital Hizmet İstisnası ve Cayma Hakkı</h2>
+  <h2>5.1. Dijital Hizmet İstisnası ve Cayma Hakkı</h2>
   <p>
     6502 Sayılı Tüketicinin Korunması Hakkında Kanun'un 49. ve devamı maddeleri
     uyarınca mesafeli sözleşmelerde tüketiciye 14 günlük cayma hakkı tanınmaktadır.
@@ -444,7 +248,7 @@
   </p>
   <ul>
     <li>
-      Tüketicinin onayıyla <strong style="color:#0D0C08;">ifasına başlanan dijital içerik ve hizmetlerde</strong>
+      Tüketicinin onayıyla <strong>ifasına başlanan dijital içerik ve hizmetlerde</strong>
       cayma hakkı kullanılamaz.
     </li>
     <li>
@@ -453,7 +257,7 @@
       cayma hakkı uygulanmaz.
     </li>
     <li>
-      Eşleşme <strong style="color:#0D0C08;">öncesinde</strong> herhangi bir ücret alınmadığından,
+      Eşleşme <strong>öncesinde</strong> herhangi bir ücret alınmadığından,
       ilan açma veya teklif verme aşamasında cayma hakkı konusu doğmaz.
     </li>
   </ul>
@@ -467,7 +271,7 @@
     </p>
   </div>
 
-  <h2 style="color:#0D0C08;font-size:1rem;margin-top:1.5rem;">5.2. Tüketici Hakları</h2>
+  <h2>5.2. Tüketici Hakları</h2>
   <p>
     Tüketici sıfatıyla kullandığınız hallerde aşağıdaki haklarınız saklıdır:
   </p>
@@ -478,52 +282,37 @@
     <li>Kişisel verilerin KVKK çerçevesinde korunması hakkı.</li>
     <li>
       Tüketici şikâyetleri için:
-      <a href="https://tuketicisikayetleri.gumruk.gov.tr" target="_blank" rel="noopener noreferrer" style="color:#D4A017;">
+      <a href="https://tuketicisikayetleri.gumruk.gov.tr" target="_blank" rel="noopener noreferrer">
         Gümrük ve Ticaret Bakanlığı Tüketici Şikâyet Portalı
       </a>
     </li>
   </ul>
 
   <!-- ─── ÖZET KUTUSU ─── -->
-  <div style="background:#F8F7F0;border:1px solid #E5E3D8;border-radius:14px;padding:1.5rem;margin-top:2.5rem;">
-    <h2 style="margin-top:0;">Hızlı Özet</h2>
+  <div>
+    <h2>Hızlı Özet</h2>
     <ul>
-      <li><strong style="color:#0D0C08;">İlan açma / teklif verme:</strong> Ücretsiz, herhangi bir iade süreci gerektirmez.</li>
-      <li><strong style="color:#0D0C08;">Eşleşme öncesi iptal:</strong> Tam iade (ücret alınmamıştır).</li>
-      <li><strong style="color:#0D0C08;">Eşleşme sonrası, taşıma başlamadan iptal:</strong> Komisyonun %50'si iade.</li>
-      <li><strong style="color:#0D0C08;">Taşıma başladıktan sonra:</strong> İade yapılmaz.</li>
-      <li><strong style="color:#0D0C08;">Tırcı gelmezse:</strong> Müşteri komisyonu 5 iş gününde tam iade.</li>
-      <li><strong style="color:#0D0C08;">İade süresi:</strong> Bankaya bağlı olarak 5–10 iş günü.</li>
-      <li><strong style="color:#0D0C08;">İletişim:</strong> <a href="mailto:info@hafriyatcim.com" style="color:#D4A017;">info@hafriyatcim.com</a></li>
+      <li><strong>İlan açma / teklif verme:</strong> Ücretsiz, herhangi bir iade süreci gerektirmez.</li>
+      <li><strong>Eşleşme öncesi iptal:</strong> Tam iade (ücret alınmamıştır).</li>
+      <li><strong>Eşleşme sonrası, taşıma başlamadan iptal:</strong> Komisyonun %50'si iade.</li>
+      <li><strong>Taşıma başladıktan sonra:</strong> İade yapılmaz.</li>
+      <li><strong>Tırcı gelmezse:</strong> Müşteri komisyonu 5 iş gününde tam iade.</li>
+      <li><strong>İade süresi:</strong> Bankaya bağlı olarak 5–10 iş günü.</li>
+      <li><strong>İletişim:</strong> <a href="mailto:info@hafriyatcim.com">info@hafriyatcim.com</a></li>
     </ul>
   </div>
 
-  <p style="font-size:0.8rem;color:#9B9A88;margin-top:2.5rem;border-top:1px solid #E5E3D8;padding-top:1.5rem;">
-    Bu politika <strong style="color:#9B9A88;">[ŞİRKET ADI]</strong> — <strong style="color:#9B9A88;">[ADRES]</strong>
+  <p>
+    Bu politika <strong>[ŞİRKET ADI]</strong> — <strong>[ADRES]</strong>
     tarafından yayımlanmıştır. Politika üzerinde değişiklik yapma hakkı saklıdır;
     önemli değişiklikler kayıtlı kullanıcılara e-posta ile bildirilir.
     Son güncellenme: 22 Haziran 2026.
   </p>
 
-</main>
-
-<!-- FOOTER -->
-<footer style="text-align:center;padding:2rem 5%;border-top:1px solid #E5E3D8;color:#9B9A88;font-size:0.85rem;margin-top:4rem;">
-  <a href="index.html" style="color:#6B6952;">Ana Sayfa</a> ·
-  <a href="kvkk.html" style="color:#6B6952;">KVKK</a> ·
-  <a href="gizlilik.html" style="color:#6B6952;">Gizlilik</a> ·
-  <a href="kullanici-sozlesmesi.html" style="color:#6B6952;">Sözleşme</a> ·
-  <a href="acik-riza.html" style="color:#6B6952;">Açık Rıza</a> ·
-  <a href="iptal-iade.html" style="color:#6B6952;">İptal &amp; İade</a> ·
-  <a href="cerez.html" style="color:#6B6952;">Çerez</a>
-</footer>
-
-<script>
-  // Navbar scroll efekti
-  window.addEventListener('scroll', function() {
-    var navbar = document.querySelector('.navbar');
-    if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 20);
-  });
+</article></div></main>
+<script type="module">
+import { cerceve } from './js/cekirdek.js';
+cerceve();
 </script>
 </body>
 </html>

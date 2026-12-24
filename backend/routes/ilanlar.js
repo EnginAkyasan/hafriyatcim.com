@@ -131,7 +131,8 @@ router.post('/foto-upload', authMiddleware, async (req, res) => {
 
     const urls = [];
     for (const b64 of fotograflar) {
-      const matches = b64.match(/^data:image\/([a-zA-Z]+);base64,(.+)$/);
+      // Yalnızca gerçek görsel türleri: uzantı istemciden geldiği için html/svg yazılmasına izin verme
+      const matches = String(b64).match(/^data:image\/(png|jpe?g|webp|gif);base64,(.+)$/);
       if (!matches) continue;
       const ext = matches[1];
       const data = Buffer.from(matches[2], 'base64');

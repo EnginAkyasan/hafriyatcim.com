@@ -1,1559 +1,172 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>hafriyatcim.com — Hafriyat Sektörünün Dijital Platformu</title>
-  <meta name="description" content="Türkiye'nin ilk komisyonsuz hafriyat pazaryeri. İnşaat firmaları ile kamyon sahiplerini doğrudan buluşturuyoruz. Anlık eşleşme, GPS takip, WhatsApp koordinasyonu.">
-  <meta name="keywords" content="hafriyat, kamyon kiralama, inşaat lojistik, İstanbul hafriyat, toprak taşıma, komisyonsuz nakliye">
-  <meta property="og:title" content="hafriyatcim.com — Hafriyat Sektörünün Dijital Platformu">
-  <meta property="og:description" content="Komisyoncuyu aradan kaldırdık. İnşaat firmaları ile kamyon sahipleri doğrudan buluşuyor.">
-  <link rel="canonical" href="https://hafriyatcim.com/">
-  <link rel="icon" href="logo.png" type="image/png">
-  <link rel="manifest" href="manifest.json">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <style>
-    /* =================================================================
-       HAFRIYATCIM.COM — WORLD-CLASS HOMEPAGE v7.0
-       Design: Industrial Authority · Digital Precision · Turkish Market
-       Ref: Stripe trust + Linear darkness + Samsara authority + Convoy
-    ================================================================= */
-
-    :root {
-      --y:       #F5C518;
-      --y-d:     #D4A017;
-      --y-dp:    #A67C00;
-      --y-lt:    rgba(245,197,24,0.10);
-      --y-glow:  rgba(245,197,24,0.18);
-
-      --void:    #080808;
-      --dark:    #0D0D0D;
-      --s1:      #141414;
-      --s2:      #1C1C1C;
-      --s3:      #242424;
-      --bd:      rgba(255,255,255,0.07);
-      --by:      rgba(245,197,24,0.22);
-
-      --cream:   #FAFAF5;
-      --c2:      #F5F4EF;
-      --c3:      #EDECEA;
-      --bl:      #E5E3D8;
-
-      --tw:      #F8F8F4;
-      --twm:     rgba(248,248,244,0.55);
-      --twd:     rgba(248,248,244,0.28);
-      --tb:      #0D0C08;
-      --tbm:     #6B6952;
-      --tbd:     #9B9A88;
-
-      --green:   #22C55E;
-      --r:       13px;
-      --rs:      9px;
-      --rl:      18px;
-      --rxl:     26px;
-
-      --sp:      clamp(80px,10vw,128px);
-      --spm:     clamp(56px,7vw,88px);
-
-      --fh:      'Space Grotesk', -apple-system, sans-serif;
-      --fb:      'Inter', -apple-system, sans-serif;
-
-      --ease:    cubic-bezier(0.4,0,0.2,1);
-      --spring:  cubic-bezier(0.16,1,0.3,1);
-      --t:       all 0.22s var(--ease);
-      --sy:      0 8px 40px rgba(245,197,24,0.28);
-      --sys:     0 4px 20px rgba(245,197,24,0.18);
-    }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: var(--fb);
-      background: var(--void);
-      color: var(--tw);
-      line-height: 1.6;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-    img { max-width: 100%; display: block; }
-    a { color: inherit; text-decoration: none; }
-    button { cursor: pointer; font-family: var(--fb); border: none; background: none; }
-
-    ::-webkit-scrollbar { width: 5px; }
-    ::-webkit-scrollbar-track { background: var(--dark); }
-    ::-webkit-scrollbar-thumb { background: var(--s3); border-radius: 100px; }
-    ::-webkit-scrollbar-thumb:hover { background: var(--y-dp); }
-
-    /* ── UTILITIES ── */
-    .wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 24px; }
-
-    .section-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.7rem;
-      font-weight: 800;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--y);
-      margin-bottom: 18px;
-    }
-    .section-eyebrow::before, .section-eyebrow::after {
-      content: '';
-      width: 20px;
-      height: 1.5px;
-      background: rgba(245,197,24,0.45);
-    }
-    .section-eyebrow.dark { color: var(--y-dp); }
-    .section-eyebrow.dark::before, .section-eyebrow.dark::after { background: rgba(166,124,0,0.45); }
-
-    .h2 {
-      font-family: var(--fh);
-      font-size: clamp(2rem,4vw,3.2rem);
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      line-height: 1.08;
-      color: var(--tw);
-    }
-    .h2.dark-text { color: var(--tb); }
-    .h2 .y { color: var(--y); }
-    .h2 .yd { color: var(--y-dp); }
-    .lead { font-size: 1rem; color: var(--twm); line-height: 1.75; margin-top: 12px; }
-    .lead.dark-text { color: var(--tbm); }
-
-    /* ── REVEAL ── */
-    [data-r] {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.65s var(--spring), transform 0.65s var(--spring);
-    }
-    [data-r="up"]   { transform: translateY(24px); }
-    [data-r="left"] { transform: translateX(-24px); }
-    [data-r="right"]{ transform: translateX(24px); }
-    [data-r="scale"]{ transform: scale(0.95); }
-    [data-r].vis    { opacity: 1; transform: none; }
-    [data-d="1"]    { transition-delay: 0.08s; }
-    [data-d="2"]    { transition-delay: 0.16s; }
-    [data-d="3"]    { transition-delay: 0.24s; }
-    [data-d="4"]    { transition-delay: 0.32s; }
-    [data-d="5"]    { transition-delay: 0.40s; }
-
-    /* ── BUTTONS ── */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 22px;
-      border-radius: var(--r);
-      font-size: 0.9rem;
-      font-weight: 700;
-      transition: var(--t);
-      white-space: nowrap;
-    }
-    .btn-y {
-      background: var(--y);
-      color: #111;
-      box-shadow: var(--sys);
-    }
-    .btn-y:hover { background: var(--y-d); transform: translateY(-2px); box-shadow: var(--sy); }
-    .btn-y:active { transform: translateY(0); }
-
-    .btn-outline {
-      background: transparent;
-      border: 1px solid var(--bd);
-      color: var(--twm);
-    }
-    .btn-outline:hover { border-color: var(--by); color: var(--tw); transform: translateY(-1px); }
-
-    .btn-ghost-dark {
-      background: var(--c2);
-      border: 1px solid var(--bl);
-      color: var(--tbm);
-    }
-    .btn-ghost-dark:hover { background: var(--c3); border-color: rgba(245,197,24,0.4); color: var(--tb); transform: translateY(-1px); }
-
-    .btn-wa {
-      background: #25D366;
-      color: #fff;
-    }
-    .btn-wa:hover { background: #1fbb58; transform: translateY(-2px); box-shadow: 0 8px 28px rgba(37,211,102,0.32); }
-
-    .btn-lg { padding: 15px 32px; font-size: 1rem; border-radius: var(--rl); }
-    .btn-sm { padding: 9px 16px; font-size: 0.82rem; border-radius: var(--rs); }
-
-    /* ── NAVIGATION ── */
-    .nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 1000;
-      height: 62px;
-      display: flex;
-      align-items: center;
-      padding: 0 28px;
-      justify-content: space-between;
-      transition: background 0.35s ease, border-color 0.35s ease;
-    }
-    .nav.solid {
-      background: rgba(8,8,8,0.88);
-      border-bottom: 1px solid var(--bd);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-    }
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      font-family: var(--fh);
-      font-size: 1.05rem;
-      font-weight: 800;
-      letter-spacing: -0.05em;
-    }
-    .logo-mark {
-      width: 30px; height: 30px;
-      background: var(--y);
-      border-radius: 8px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1rem;
-      box-shadow: 0 0 18px rgba(245,197,24,0.38);
-    }
-    .logo .dot { color: var(--y); }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      list-style: none;
-    }
-    .nav-links a { font-size: 0.875rem; font-weight: 500; color: var(--twm); transition: var(--t); }
-    .nav-links a:hover { color: var(--tw); }
-
-    .nav-live {
-      display: flex; align-items: center; gap: 6px;
-      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em;
-      color: var(--green);
-      background: rgba(34,197,94,0.08);
-      border: 1px solid rgba(34,197,94,0.18);
-      border-radius: 100px;
-      padding: 4px 10px;
-    }
-    .nav-live-dot {
-      width: 6px; height: 6px; border-radius: 50%;
-      background: var(--green);
-      animation: blink 2s infinite;
-    }
-    @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:.3;} }
-
-    .nav-right { display: flex; align-items: center; gap: 8px; }
-
-    /* ── HERO ── */
-    .hero {
-      position: relative;
-      min-height: 100svh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 100px 24px 0;
-      overflow: hidden;
-    }
-
-    .hero-bg {
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(ellipse 90% 60% at 50% -10%, rgba(245,197,24,0.09) 0%, transparent 55%),
-        radial-gradient(ellipse 50% 40% at 15% 90%, rgba(245,197,24,0.05) 0%, transparent 50%),
-        radial-gradient(ellipse 40% 30% at 85% 30%, rgba(59,130,246,0.03) 0%, transparent 50%);
-      pointer-events: none;
-    }
-
-    .hero-dots {
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(circle 1.2px at 1px 1px, rgba(255,255,255,0.042) 1px, transparent 0);
-      background-size: 30px 30px;
-      pointer-events: none;
-    }
-
-    .hero-body {
-      position: relative;
-      z-index: 1;
-      text-align: center;
-      max-width: 860px;
-      width: 100%;
-    }
-
-    .hero-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      background: rgba(245,197,24,0.07);
-      border: 1px solid rgba(245,197,24,0.20);
-      border-radius: 100px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--y);
-      margin-bottom: 36px;
-    }
-    .hero-pill-dot {
-      width: 6px; height: 6px; border-radius: 50%;
-      background: var(--y);
-      animation: blink 2s infinite;
-    }
-
-    .hero-h1 {
-      font-family: var(--fh);
-      font-size: clamp(3.5rem, 9vw, 8rem);
-      font-weight: 800;
-      letter-spacing: -0.05em;
-      line-height: 0.95;
-      color: var(--tw);
-      margin-bottom: 32px;
-    }
-    .hero-h1 .line { display: block; }
-    .hero-h1 .y { color: var(--y); }
-    .hero-h1 .ghost {
-      -webkit-text-stroke: 1.5px rgba(255,255,255,0.18);
-      color: transparent;
-    }
-
-    .hero-sub {
-      font-size: clamp(1rem, 1.8vw, 1.2rem);
-      color: var(--twm);
-      max-width: 520px;
-      margin: 0 auto 44px;
-      line-height: 1.75;
-    }
-    .hero-sub strong { color: var(--tw); font-weight: 600; }
-
-    .hero-ctas {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 80px;
-    }
-
-    /* HERO STATS */
-    .hero-stats-wrap {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 860px;
-    }
-    .hero-stats {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      background: var(--bd);
-      border: 1px solid var(--bd);
-      border-radius: var(--rl);
-      overflow: hidden;
-      gap: 1px;
-    }
-    .hstat {
-      background: var(--s1);
-      padding: 22px 24px;
-      transition: background 0.2s;
-    }
-    .hstat:hover { background: var(--s2); }
-    .hstat-val {
-      font-family: var(--fh);
-      font-size: 1.9rem;
-      font-weight: 800;
-      letter-spacing: -0.05em;
-      line-height: 1;
-      margin-bottom: 6px;
-    }
-    .hstat-val .y { color: var(--y); }
-    .hstat-lbl { font-size: 0.75rem; color: var(--twm); line-height: 1.45; }
-
-    /* bottom diagonal clip */
-    .hero-clip {
-      position: absolute;
-      bottom: -1px; left: 0; right: 0;
-      height: 100px;
-      background: var(--cream);
-      clip-path: polygon(0 100%, 100% 100%, 100% 40%, 0 100%);
-      pointer-events: none;
-    }
-
-    /* ── TICKER ── */
-    .ticker {
-      background: var(--y);
-      padding: 13px 0;
-      overflow: hidden;
-      border-top: none;
-    }
-    .ticker-track {
-      display: flex;
-      width: max-content;
-      animation: scroll-l 36s linear infinite;
-    }
-    .ticker-track:hover { animation-play-state: paused; }
-    .titem {
-      display: flex; align-items: center; gap: 10px;
-      padding: 0 28px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: #111;
-      letter-spacing: 0.02em;
-      white-space: nowrap;
-    }
-    .titem::after { content: '◆'; font-size: 0.4rem; margin-left: 28px; opacity: 0.4; }
-    @keyframes scroll-l {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-
-    /* ── DUAL PATH (light section) ── */
-    .dual {
-      background: var(--cream);
-      padding: var(--sp) 0;
-    }
-    .dual-head { text-align: center; margin-bottom: 60px; }
-    .dual-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-    }
-    .pcard {
-      background: #fff;
-      border: 1.5px solid var(--bl);
-      border-radius: var(--rxl);
-      padding: 44px;
-      transition: var(--t);
-      position: relative;
-      overflow: hidden;
-    }
-    .pcard-top-bar {
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-      background: var(--bl);
-      transition: background 0.3s;
-    }
-    .pcard:hover .pcard-top-bar { background: var(--y); }
-    .pcard:hover {
-      border-color: rgba(245,197,24,0.38);
-      box-shadow: 0 12px 48px rgba(0,0,0,0.07);
-      transform: translateY(-3px);
-    }
-    .pcard.dark-card {
-      background: var(--dark);
-      border-color: var(--by);
-    }
-    .pcard.dark-card .pcard-top-bar { background: var(--y); }
-    .pcard.dark-card:hover {
-      border-color: rgba(245,197,24,0.55);
-      box-shadow: 0 12px 48px rgba(245,197,24,0.12);
-    }
-
-    .pcard-tag {
-      display: inline-block;
-      font-size: 0.68rem;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 100px;
-      margin-bottom: 20px;
-      color: var(--y-dp);
-      background: rgba(166,124,0,0.08);
-      border: 1px solid rgba(166,124,0,0.18);
-    }
-    .pcard.dark-card .pcard-tag {
-      color: var(--y);
-      background: var(--y-lt);
-      border-color: var(--by);
-    }
-
-    .pcard-icon {
-      width: 52px; height: 52px;
-      border-radius: 14px;
-      background: var(--y-lt);
-      border: 1px solid rgba(245,197,24,0.2);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.5rem;
-      margin-bottom: 24px;
-    }
-
-    .pcard-h { font-family: var(--fh); font-size: 1.65rem; font-weight: 800; letter-spacing: -0.03em; color: var(--tb); line-height: 1.15; margin-bottom: 12px; }
-    .pcard.dark-card .pcard-h { color: var(--tw); }
-    .pcard-desc { font-size: 0.92rem; color: var(--tbm); line-height: 1.7; margin-bottom: 28px; }
-    .pcard.dark-card .pcard-desc { color: var(--twm); }
-
-    .pcard-list { list-style: none; display: flex; flex-direction: column; gap: 9px; margin-bottom: 36px; }
-    .pcard-li {
-      display: flex; align-items: flex-start; gap: 10px;
-      font-size: 0.875rem; color: var(--tb);
-    }
-    .pcard.dark-card .pcard-li { color: var(--tw); }
-    .pcard-li::before {
-      content: '';
-      width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px;
-      border-radius: 5px;
-      background: rgba(34,197,94,0.12);
-      border: 1px solid rgba(34,197,94,0.2);
-      background-image: url("data:image/svg+xml,%3Csvg width='10' height='8' viewBox='0 0 10 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 4l2.5 2.5L9 1' stroke='%2322C55E' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: center;
-    }
-
-    /* Quick form inside pcard */
-    .qform { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
-    .qrow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .qinput, .qselect {
-      width: 100%;
-      padding: 11px 14px;
-      background: var(--c2);
-      border: 1px solid var(--bl);
-      border-radius: var(--rs);
-      font-family: var(--fb);
-      font-size: 0.85rem;
-      color: var(--tb);
-      outline: none;
-      transition: var(--t);
-      -webkit-appearance: none;
-    }
-    .qinput:focus, .qselect:focus { border-color: var(--y); box-shadow: 0 0 0 3px rgba(245,197,24,0.12); }
-    .qinput::placeholder { color: var(--tbd); }
-    .pcard.dark-card .qinput, .pcard.dark-card .qselect {
-      background: var(--s2);
-      border-color: var(--bd);
-      color: var(--tw);
-    }
-    .pcard.dark-card .qinput::placeholder { color: var(--twd); }
-    .pcard.dark-card .qinput:focus, .pcard.dark-card .qselect:focus { border-color: var(--y); }
-
-    /* ── HOW IT WORKS ── */
-    .how {
-      background: var(--dark);
-      padding: var(--sp) 0;
-      position: relative;
-      overflow: hidden;
-    }
-    .how-dots {
-      position: absolute; inset: 0;
-      background-image: radial-gradient(circle 1.1px at 1px 1px, rgba(255,255,255,0.022) 1px, transparent 0);
-      background-size: 34px 34px;
-      pointer-events: none;
-    }
-    .how-head { text-align: center; margin-bottom: 72px; position: relative; z-index: 1; }
-    .how-steps {
-      display: grid;
-      grid-template-columns: 1fr 56px 1fr 56px 1fr;
-      align-items: start;
-      gap: 0;
-      position: relative;
-      z-index: 1;
-      margin-bottom: 56px;
-    }
-    .step { text-align: center; padding: 0 16px; }
-    .step-n {
-      display: inline-flex;
-      align-items: center; justify-content: center;
-      width: 60px; height: 60px;
-      border-radius: 16px;
-      background: var(--y);
-      color: #111;
-      font-family: var(--fh);
-      font-size: 1.3rem;
-      font-weight: 800;
-      margin-bottom: 20px;
-      box-shadow: var(--sys);
-    }
-    .step-emoji { font-size: 1.8rem; display: block; margin-bottom: 10px; }
-    .step-h { font-family: var(--fh); font-size: 1.1rem; font-weight: 700; color: var(--tw); letter-spacing: -0.02em; margin-bottom: 10px; }
-    .step-p { font-size: 0.85rem; color: var(--twm); line-height: 1.7; }
-    .step-arrow {
-      display: flex; align-items: center; justify-content: center;
-      padding-top: 20px;
-      color: var(--bd);
-      font-size: 1.5rem;
-      font-weight: 300;
-    }
-
-    /* HOW dual audience table */
-    .how-table {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2px;
-      background: var(--bd);
-      border: 1px solid var(--bd);
-      border-radius: var(--rxl);
-      overflow: hidden;
-      position: relative;
-      z-index: 1;
-    }
-    .how-col { background: var(--s1); padding: 36px 40px; }
-    .how-col-tag {
-      font-size: 0.68rem; font-weight: 800; letter-spacing: 0.14em;
-      text-transform: uppercase; color: var(--y-d); margin-bottom: 24px;
-    }
-    .how-row {
-      display: flex; gap: 14px;
-      padding: 14px 0;
-      border-bottom: 1px solid var(--bd);
-    }
-    .how-row:last-child { border-bottom: none; }
-    .how-row-n {
-      width: 26px; height: 26px; flex-shrink: 0;
-      border-radius: 7px;
-      background: var(--y-lt);
-      border: 1px solid var(--by);
-      color: var(--y);
-      font-size: 0.72rem; font-weight: 800;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .how-row-t { font-size: 0.85rem; color: var(--twm); line-height: 1.6; }
-    .how-row-t strong { color: var(--tw); font-weight: 600; }
-
-    /* ── METRICS (light) ── */
-    .metrics { background: var(--cream); padding: var(--sp) 0; }
-    .metrics-head { text-align: center; margin-bottom: 60px; }
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-    }
-    .mcard {
-      background: #fff;
-      border: 1.5px solid var(--bl);
-      border-radius: var(--rl);
-      padding: 32px 28px;
-      position: relative;
-      overflow: hidden;
-      transition: var(--t);
-    }
-    .mcard::after {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 0; right: 0;
-      height: 3px;
-      background: var(--y);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.4s var(--spring);
-    }
-    .mcard:hover { border-color: rgba(245,197,24,0.4); box-shadow: 0 8px 40px rgba(0,0,0,0.06); transform: translateY(-3px); }
-    .mcard:hover::after { transform: scaleX(1); }
-    .mcard-icon { font-size: 1.5rem; margin-bottom: 14px; }
-    .mcard-val {
-      font-family: var(--fh);
-      font-size: 2.6rem; font-weight: 800;
-      letter-spacing: -0.05em; line-height: 1;
-      color: var(--tb); margin-bottom: 7px;
-    }
-    .mcard-val .y { color: var(--y-dp); }
-    .mcard-lbl { font-size: 0.82rem; color: var(--tbm); line-height: 1.45; }
-    .mcard-note { font-size: 0.72rem; color: var(--green); font-weight: 600; margin-top: 8px; }
-
-    /* ── WHY US (dark) ── */
-    .why {
-      background: var(--void);
-      padding: var(--sp) 0;
-      position: relative;
-      overflow: hidden;
-    }
-    .why::before {
-      content: '';
-      position: absolute;
-      top: 50%; left: 50%;
-      transform: translate(-50%,-50%);
-      width: 900px; height: 500px;
-      border-radius: 50%;
-      background: radial-gradient(ellipse, rgba(245,197,24,0.055) 0%, transparent 65%);
-      pointer-events: none;
-    }
-    .why-head { text-align: center; margin-bottom: 72px; position: relative; z-index: 1; }
-    .why-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2px;
-      background: var(--bd);
-      border: 1px solid var(--bd);
-      border-radius: var(--rxl);
-      overflow: hidden;
-      position: relative;
-      z-index: 1;
-    }
-    .wcard {
-      background: var(--s1);
-      padding: 44px 38px;
-      transition: var(--t);
-    }
-    .wcard:hover { background: var(--s2); }
-    .wcard-num {
-      font-family: var(--fh);
-      font-size: 2.2rem; font-weight: 800; letter-spacing: -0.06em;
-      color: var(--y); line-height: 1; margin-bottom: 8px;
-    }
-    .wcard-icon {
-      width: 48px; height: 48px;
-      border-radius: 13px;
-      background: var(--y-lt);
-      border: 1px solid var(--by);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.3rem;
-      margin-bottom: 20px;
-    }
-    .wcard-h { font-family: var(--fh); font-size: 1.05rem; font-weight: 700; color: var(--tw); letter-spacing: -0.02em; margin-bottom: 10px; }
-    .wcard-p { font-size: 0.85rem; color: var(--twm); line-height: 1.75; }
-
-    /* ── TESTIMONIALS ── */
-    .testi { background: var(--dark); padding: var(--sp) 0; }
-    .testi-head { text-align: center; margin-bottom: 60px; }
-    .testi-grid {
-      display: grid;
-      grid-template-columns: repeat(3,1fr);
-      gap: 18px;
-    }
-    .tcard {
-      background: var(--s1);
-      border: 1px solid var(--bd);
-      border-radius: var(--rl);
-      padding: 32px;
-      transition: var(--t);
-    }
-    .tcard:hover { border-color: var(--by); transform: translateY(-2px); }
-    .tcard-stars { display: flex; gap: 2px; margin-bottom: 14px; }
-    .tcard-star { color: var(--y); font-size: 0.85rem; }
-    .tcard-q { font-family: var(--fh); font-size: 2.8rem; color: var(--y); opacity: 0.5; line-height: 1; margin-bottom: 14px; }
-    .tcard-text { font-size: 0.9rem; color: var(--tw); line-height: 1.75; margin-bottom: 24px; }
-    .tcard-author { display: flex; align-items: center; gap: 10px; }
-    .tcard-av {
-      width: 42px; height: 42px; border-radius: 50%;
-      background: var(--y-lt); border: 1.5px solid var(--by);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.1rem; flex-shrink: 0;
-    }
-    .tcard-name { font-size: 0.875rem; font-weight: 700; color: var(--tw); }
-    .tcard-role { font-size: 0.75rem; color: var(--twm); margin-top: 2px; }
-
-    /* ── REGIONS (light) ── */
-    .regions { background: var(--cream); padding: var(--sp) 0; }
-    .regions-inner {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 72px;
-      align-items: center;
-    }
-    .regions-left .section-eyebrow { margin-bottom: 18px; }
-    .regions-chips {
-      display: grid;
-      grid-template-columns: repeat(3,1fr);
-      gap: 9px;
-    }
-    .rchip {
-      display: flex; align-items: center; gap: 7px;
-      padding: 9px 13px;
-      background: #fff;
-      border: 1px solid var(--bl);
-      border-radius: var(--rs);
-      font-size: 0.8rem; font-weight: 600; color: var(--tb);
-      transition: var(--t);
-    }
-    .rchip:hover { border-color: rgba(245,197,24,0.4); background: rgba(245,197,24,0.03); }
-    .rchip-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
-    .regions-note { margin-top: 18px; font-size: 0.78rem; color: var(--tbm); }
-    .regions-note strong { color: var(--y-dp); }
-
-    /* ── FINAL CTA (dark) ── */
-    .fcta {
-      background: var(--dark);
-      padding: var(--sp) 0;
-      position: relative;
-      overflow: hidden;
-    }
-    .fcta::before {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 50%;
-      transform: translateX(-50%);
-      width: 800px; height: 500px;
-      background: radial-gradient(ellipse at bottom, rgba(245,197,24,0.09) 0%, transparent 60%);
-      pointer-events: none;
-    }
-    .fcta::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(circle 1.1px at 1px 1px, rgba(255,255,255,0.022) 1px, transparent 0);
-      background-size: 30px 30px;
-      pointer-events: none;
-    }
-    .fcta-inner {
-      position: relative;
-      z-index: 1;
-      text-align: center;
-      max-width: 680px;
-      margin: 0 auto;
-    }
-    .fcta-h {
-      font-family: var(--fh);
-      font-size: clamp(2.4rem, 5vw, 4.2rem);
-      font-weight: 800;
-      letter-spacing: -0.05em;
-      line-height: 1.04;
-      margin-bottom: 20px;
-    }
-    .fcta-h .y { color: var(--y); }
-    .fcta-sub { font-size: 1rem; color: var(--twm); margin-bottom: 40px; line-height: 1.7; }
-    .fcta-btns { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
-    .fcta-note { margin-top: 18px; font-size: 0.75rem; color: var(--twd); }
-
-    /* ── FOOTER ── */
-    .footer {
-      background: var(--void);
-      border-top: 1px solid var(--bd);
-      padding: 64px 0 40px;
-    }
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr 1fr;
-      gap: 48px;
-      margin-bottom: 48px;
-    }
-    .footer-logo {
-      display: flex; align-items: center; gap: 8px;
-      font-family: var(--fh); font-size: 0.95rem; font-weight: 800;
-      letter-spacing: -0.04em; margin-bottom: 14px;
-    }
-    .footer-logo-mark {
-      width: 26px; height: 26px;
-      background: var(--y); border-radius: 6px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 0.9rem;
-    }
-    .footer-logo .dot { color: var(--y); }
-    .footer-tagline { font-size: 0.82rem; color: var(--twm); line-height: 1.65; max-width: 240px; margin-bottom: 18px; }
-    .footer-legal { font-size: 0.72rem; color: var(--twd); }
-    .footer-col-h { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--twd); margin-bottom: 18px; }
-    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-    .footer-links a { font-size: 0.85rem; color: var(--twm); transition: var(--t); }
-    .footer-links a:hover { color: var(--tw); }
-    .footer-bottom {
-      border-top: 1px solid var(--bd);
-      padding-top: 22px;
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    .footer-copy { font-size: 0.75rem; color: var(--twd); }
-    .footer-badges { display: flex; gap: 8px; }
-    .fbadge {
-      display: flex; align-items: center; gap: 5px;
-      font-size: 0.68rem; font-weight: 600; color: var(--twm);
-      background: var(--s1); border: 1px solid var(--bd);
-      border-radius: 100px; padding: 3px 9px;
-    }
-
-    /* ── FLOATING WA ── */
-    .wa-float {
-      position: fixed;
-      bottom: 24px; right: 24px;
-      z-index: 999;
-      display: flex; align-items: center; gap: 9px;
-      padding: 11px 18px;
-      background: #25D366;
-      border-radius: 100px;
-      color: #fff;
-      font-size: 0.82rem; font-weight: 700;
-      box-shadow: 0 4px 20px rgba(37,211,102,0.32);
-      transition: var(--t);
-    }
-    .wa-float:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(37,211,102,0.45); }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 1024px) {
-      .how-steps { grid-template-columns: 1fr; gap: 36px; }
-      .step-arrow { display: none; }
-      .how-table { grid-template-columns: 1fr; }
-      .why-grid { grid-template-columns: 1fr 1fr; }
-      .metrics-grid { grid-template-columns: 1fr 1fr; }
-      .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
-      .regions-inner { grid-template-columns: 1fr; gap: 40px; }
-    }
-    @media (max-width: 768px) {
-      :root { --sp: 64px; }
-      .nav-links, .nav-live { display: none; }
-      .hero-stats { grid-template-columns: 1fr 1fr; }
-      .dual-grid { grid-template-columns: 1fr; }
-      .qrow { grid-template-columns: 1fr; }
-      .why-grid { grid-template-columns: 1fr; }
-      .testi-grid { grid-template-columns: 1fr; }
-      .regions-chips { grid-template-columns: 1fr 1fr; }
-      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
-      .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
-      .wa-float span:not(:first-child) { display: none; }
-      .wa-float { padding: 13px; border-radius: 50%; }
-    }
-    @media (max-width: 480px) {
-      .metrics-grid { grid-template-columns: 1fr; }
-      .hero-stats { grid-template-columns: 1fr 1fr; }
-    }
-
-    /* page fade-in */
-    body { animation: fadeIn 0.3s ease; }
-    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hafriyatcim.com: kazını çiz, makine sahaya gelsin</title>
+<meta name="description" content="Kazının ölçüsünü gir, metreküpü ve kamyon seferini gör, aynı ölçülerle ilan ver. Ekskavatör, beko loder, damperli kamyon, greyder, vinç ve mikser sahipleri teklif versin.">
+<meta name="theme-color" content="#0e0907">
+<link rel="canonical" href="https://hafriyatcim.com/">
+<meta property="og:title" content="hafriyatcim.com: kazını çiz, makine sahaya gelsin">
+<meta property="og:description" content="Kazının ölçüsünü gir, metreküpü ve kamyon seferini gör, aynı ölçülerle ilan ver.">
+<meta property="og:image" content="https://hafriyatcim.com/gorsel/saha.webp">
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<link rel="stylesheet" href="css/ortak.css">
+<link rel="stylesheet" href="css/ana.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
 </head>
-
 <body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
 
-<!-- ═══════════════════════════════════════════════════════
-     NAV
-═══════════════════════════════════════════════════════ -->
-<nav class="nav" id="nav">
-  <a href="/" class="logo">
-    <div class="logo-mark">🚛</div>
-    hafriyatcim<span class="dot">.com</span>
-  </a>
-
-  <ul class="nav-links">
-    <li><a href="/ilanlar.html">İlanlar</a></li>
-    <li><a href="#nasil-calisir">Nasıl Çalışır</a></li>
-    <li><a href="#bolgeler">Bölgeler</a></li>
-    <li><span class="nav-live"><span class="nav-live-dot"></span>Sistem Aktif</span></li>
-  </ul>
-
-  <div class="nav-right">
-    <a href="/giris.html" class="btn btn-outline btn-sm">Giriş</a>
-    <a href="/giris.html" class="btn btn-y btn-sm">Ücretsiz Başla →</a>
+<header class="ust">
+  <a class="marka" href="/">hafriyatcim<b>.com</b></a>
+  <nav aria-label="Ana menü">
+    <a href="#makineler">Makineler</a>
+    <a href="#nasil">Nasıl işliyor</a>
+    <a href="#isler">Açık işler</a>
+    <a href="#makinen-var">Makinen mi var?</a>
+  </nav>
+  <div class="ust-sag">
+    <a class="giris" id="girisLink" href="giris.html">Giriş yap</a>
+    <a class="dugme turuncu" href="ilan.html">İlan ver</a>
+    <details class="menu"><summary aria-label="Menü"><i></i></summary><div><a href="ilanlar.html">İlanlar</a><a href="#makineler">Makineler</a><a href="#nasil">Nasıl işliyor</a><a href="#makinen-var">Makinen mi var?</a><a href="giris.html" data-panel>Giriş yap</a></div></details>
   </div>
-</nav>
+</header>
 
-<!-- ═══════════════════════════════════════════════════════
-     HERO
-═══════════════════════════════════════════════════════ -->
-<section class="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-dots"></div>
+<main id="icerik">
 
-  <div class="hero-body wrap">
-    <div class="hero-pill" data-r>
-      <span class="hero-pill-dot"></span>
-      Türkiye'nin İlk Komisyonsuz Hafriyat Platformu
-    </div>
-
-    <h1 class="hero-h1" data-r data-d="1">
-      <span class="line ghost">Hafriyatta</span>
-      <span class="line">Komisyoncu</span>
-      <span class="line y">Tarihe Karıştı.</span>
-    </h1>
-
-    <p class="hero-sub" data-r data-d="2">
-      İnşaat firmaları ile kamyon sahiplerini <strong>doğrudan buluşturuyoruz.</strong>
-      Anlık eşleşme, gerçek zamanlı GPS takip, WhatsApp koordinasyonu — <strong>%0 komisyon.</strong>
-    </p>
-
-    <div class="hero-ctas" data-r data-d="3">
-      <a href="/giris.html" class="btn btn-y btn-lg">
-        Hemen Başla — Ücretsiz
-        <svg width="16" height="16" fill="none" viewBox="0 0 16 16">
-          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </a>
-      <a href="#nasil-calisir" class="btn btn-outline btn-lg">
-        Nasıl Çalışır?
-      </a>
+<!-- Kazı -->
+<section class="kazi" id="kazi">
+  <div class="sahne" id="sahne">
+    <canvas id="kaziKanvas" role="img" aria-label="Girdiğin ölçülerde açılan bir temel çukuru. Kenarında ekskavatör kazıyor, arkadaki kamyona yüklüyor."></canvas>
+    <span class="olcu" id="oEn" aria-hidden="true"></span>
+    <span class="olcu" id="oBoy" aria-hidden="true"></span>
+    <span class="olcu" id="oDer" aria-hidden="true"></span>
+    <button class="kose" id="kose" type="button" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg><span>Köşeden çek</span></button>
+    <div class="baslik">
+      <h1>Kazını çiz, makine sahaya gelsin.</h1>
+      <p>Ölçüyü gir ya da çukurun köşesini çek. Kaç metreküp, kaç kamyon çıkar, hemen gör. Aynı ölçülerle ilan ver, makine sahipleri teklif versin.</p>
     </div>
   </div>
 
-  <!-- Stats bar -->
-  <div class="hero-stats-wrap wrap" data-r data-d="4">
-    <div class="hero-stats">
-      <div class="hstat">
-        <div class="hstat-val"><span class="count" data-to="500">0</span><span class="y">+</span></div>
-        <div class="hstat-lbl">Aktif Kamyon<br>Avrupa Yakası'nda</div>
-      </div>
-      <div class="hstat">
-        <div class="hstat-val"><span class="y">%0</span></div>
-        <div class="hstat-lbl">Platform<br>Komisyonu</div>
-      </div>
-      <div class="hstat">
-        <div class="hstat-val">4.2<span style="font-size:1.2rem;font-weight:600">dk</span></div>
-        <div class="hstat-lbl">Ort. Eşleşme<br>Süresi</div>
-      </div>
-      <div class="hstat">
-        <div class="hstat-val"><span class="count" data-to="47">0</span></div>
-        <div class="hstat-lbl">İstanbul<br>İlçesi</div>
-      </div>
+  <form class="hesap" id="hesap">
+    <svg class="kesit" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1000 30"></svg>
+    <div class="girdi">
+      <label class="ray"><span>En</span><output id="vEn" for="en">12 m</output><input id="en" type="range" min="3" max="40" step="0.5" value="12"></label>
+      <label class="ray"><span>Boy</span><output id="vBoy" for="boy">9 m</output><input id="boy" type="range" min="3" max="40" step="0.5" value="9"></label>
+      <label class="ray"><span>Derinlik</span><output id="vDer" for="der">3 m</output><input id="der" type="range" min="0.5" max="6" step="0.1" value="3"></label>
+      <fieldset class="secim"><legend>Zemin</legend>
+        <label><input type="radio" name="zemin" value="kum"><span>Kum</span></label>
+        <label><input type="radio" name="zemin" value="toprak" checked><span>Toprak</span></label>
+        <label><input type="radio" name="zemin" value="kil"><span>Kil</span></label>
+        <label><input type="radio" name="zemin" value="kaya"><span>Kaya</span></label>
+      </fieldset>
+      <fieldset class="secim"><legend>Kamyon kasası</legend>
+        <label><input type="radio" name="kasa" value="14" checked><span>14 m³</span></label>
+        <label><input type="radio" name="kasa" value="18"><span>18 m³</span></label>
+      </fieldset>
     </div>
-  </div>
-
-  <div class="hero-clip"></div>
+    <div class="sonuc" aria-live="polite">
+      <p class="buyuk"><strong id="sSefer">29</strong><span>kamyon seferi</span></p>
+      <dl>
+        <div><dt>Yerinde hacim</dt><dd id="sHacim">324 m³</dd></div>
+        <div><dt>Kabarmış hacim</dt><dd id="sKabarik">405 m³</dd></div>
+        <div><dt>Makine</dt><dd id="sMakine">Ekskavatör, 20 ton</dd></div>
+        <div><dt>Kazı süresi</dt><dd id="sGun">1 iş günü</dd></div>
+      </dl>
+    </div>
+    <div class="ver">
+      <button class="dugme turuncu genis" type="submit">Bu ölçülerle ilan ver</button>
+      <p>İlan vermek ücretsiz. Hesap kaba tahmindir; şev payı ve yol durumu dahil değildir.</p>
+    </div>
+  </form>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════
-     TICKER
-═══════════════════════════════════════════════════════ -->
-<div class="ticker" aria-hidden="true">
-  <div class="ticker-track" id="ticker">
-    <span class="titem">✓ Komisyon Yok</span>
-    <span class="titem">⚡ Anlık Eşleşme</span>
-    <span class="titem">📍 Gerçek Zamanlı GPS</span>
-    <span class="titem">💬 WhatsApp Entegrasyonu</span>
-    <span class="titem">🔒 Güvenli Escrow Ödeme</span>
-    <span class="titem">🏗️ İstanbul Avrupa Yakası</span>
-    <span class="titem">📱 Mobil Öncelikli</span>
-    <span class="titem">⚡ 7/24 Aktif Filo</span>
-    <span class="titem">✓ Komisyon Yok</span>
-    <span class="titem">⚡ Anlık Eşleşme</span>
-    <span class="titem">📍 Gerçek Zamanlı GPS</span>
-    <span class="titem">💬 WhatsApp Entegrasyonu</span>
-    <span class="titem">🔒 Güvenli Escrow Ödeme</span>
-    <span class="titem">🏗️ İstanbul Avrupa Yakası</span>
-    <span class="titem">📱 Mobil Öncelikli</span>
-    <span class="titem">⚡ 7/24 Aktif Filo</span>
-  </div>
-</div>
-
-<!-- ═══════════════════════════════════════════════════════
-     DUAL PATH — light section
-═══════════════════════════════════════════════════════ -->
-<section class="dual" id="nasil-calisir">
-  <div class="wrap">
-    <div class="dual-head">
-      <div class="section-eyebrow dark" data-r>Platforma Giriş</div>
-      <h2 class="h2 dark-text" data-r data-d="1">
-        İki Taraf. Tek Platform.<br><span class="yd">Sıfır Komisyon.</span>
-      </h2>
-      <p class="lead dark-text" data-r data-d="2">
-        İnşaat firması mısınız, kamyon sahibi mi? İkisi için de tasarlandı.
-      </p>
-    </div>
-
-    <div class="dual-grid">
-
-      <!-- MÜŞTERİ CARD -->
-      <div class="pcard" data-r data-d="1">
-        <div class="pcard-top-bar"></div>
-        <div class="pcard-tag">Proje Müdürü / İnşaat Firması</div>
-        <div class="pcard-icon">🏗️</div>
-        <h3 class="pcard-h">Kamyon Bul,<br>İşi Bitir.</h3>
-        <p class="pcard-desc">
-          İhtiyacınızı sisteme girin. Bölgenizdeki en uygun kamyonu saniyeler içinde bulun.
-          WhatsApp'tan koordine edin, haritadan takip edin.
-        </p>
-
-        <!-- Quick form -->
-        <div class="qform">
-          <div class="qrow">
-            <select class="qselect" id="q-bolge">
-              <option value="">İlçe seçin</option>
-              <option>Arnavutköy</option><option>Başakşehir</option>
-              <option>Esenyurt</option><option>Beylikdüzü</option>
-              <option>Silivri</option><option>Büyükçekmece</option>
-              <option>Sultangazi</option><option>Avcılar</option>
-              <option>Küçükçekmece</option><option>Bağcılar</option>
-              <option>Gaziosmanpaşa</option><option>Esenler</option>
-            </select>
-            <input type="number" class="qinput" id="q-miktar" placeholder="Miktar (m³)" min="1">
-          </div>
-          <div class="qrow">
-            <input type="date" class="qinput" id="q-tarih">
-            <input type="tel" class="qinput" id="q-tel" placeholder="Telefon numaranız">
-          </div>
-        </div>
-
-        <button class="btn btn-y" style="width:100%;justify-content:center;" id="btn-musteri-wa">
-          <span>💬</span> WhatsApp ile Talep Oluştur — Ücretsiz
-        </button>
-        <p style="text-align:center;font-size:0.72rem;color:var(--tbd);margin-top:8px;">
-          Kayıt gerekmez · İlan açmak ücretsiz
-        </p>
-      </div>
-
-      <!-- SÜRÜCÜ CARD -->
-      <div class="pcard dark-card" data-r data-d="2">
-        <div class="pcard-top-bar"></div>
-        <div class="pcard-tag">Kamyon / Araç Sahibi</div>
-        <div class="pcard-icon">🚛</div>
-        <h3 class="pcard-h">İş Bul,<br>Para Kazan.</h3>
-        <p class="pcard-desc">
-          Bölgenizde yayınlanan ilanları görün, teklif verin. Müşteri kabul edince iş emrine düşer.
-          Kendi fiyatınızı siz belirlersiniz.
-        </p>
-        <ul class="pcard-list">
-          <li class="pcard-li">Bölgenizdeki açık ilanları anlık görün</li>
-          <li class="pcard-li">Profilinizi oluşturun, araçlarınızı ekleyin</li>
-          <li class="pcard-li">Kendi fiyatınızı siz belirleyin</li>
-          <li class="pcard-li">Ödeme güvence altında — önce platforma, sonra size</li>
-        </ul>
-
-        <div class="qform">
-          <div class="qrow">
-            <select class="qselect" id="q-arac">
-              <option value="">Araç tipi</option>
-              <option>Kamyon</option><option>TIR</option>
-              <option>Damper</option><option>Beko Loder</option>
-              <option>Ekskavatör</option><option>Forklift</option>
-            </select>
-            <select class="qselect" id="q-surucu-bolge">
-              <option value="">Çalışma bölgesi</option>
-              <option>Arnavutköy</option><option>Başakşehir</option>
-              <option>Esenyurt</option><option>Beylikdüzü</option>
-              <option>Silivri</option><option>Büyükçekmece</option>
-              <option>Tüm Avrupa Yakası</option>
-            </select>
-          </div>
-          <input type="tel" class="qinput" id="q-wa" placeholder="WhatsApp numaranız (05xx...)">
-        </div>
-
-        <button class="btn btn-y" style="width:100%;justify-content:center;" id="btn-surucu-wa">
-          <span>💬</span> WhatsApp ile Kayıt Ol
-        </button>
-      </div>
-
+<!-- Makineler -->
+<section class="makineler" id="makineler">
+  <canvas id="makineKanvas" role="img" aria-label="Seçili makinenin gerçek oranlı üç boyutlu modeli. Sürükleyerek döndürebilirsin."></canvas>
+  <div class="makine-ic">
+    <h2 class="gizli">Makineler</h2>
+    <div class="liste" id="makineListe" role="tablist" aria-label="Makine seç" aria-orientation="vertical"></div>
+    <div class="kunye" id="kunye" role="tabpanel" aria-live="polite">
+      <p id="kNe"></p>
+      <dl id="kDeger"></dl>
+      <a class="dugme cam" id="kLink" href="ilanlar.html"></a>
     </div>
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════
-     HOW IT WORKS — dark section
-═══════════════════════════════════════════════════════ -->
-<section class="how">
-  <div class="how-dots"></div>
-  <div class="wrap">
-    <div class="how-head">
-      <div class="section-eyebrow" data-r>Süreç</div>
-      <h2 class="h2" data-r data-d="1">3 Adımda İş <span class="y">Tamamlandı</span></h2>
-      <p class="lead" data-r data-d="2">Ortalama 4.2 dakikada eşleşme. WhatsApp'ta koordinasyon. Haritada takip.</p>
+<!-- Nasıl işliyor -->
+<section class="numara" id="nasil">
+  <svg class="kesit" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1000 30"></svg>
+  <div class="ic">
+    <div class="iki">
+      <h2>Araya kimse girmez. İki taraf da öder, numaralar açılır.</h2>
+      <p>İlan vermek ve teklif almak ücretsiz. Teklifi kabul edince iki taraf da aynı sabit hizmet bedelini öder ve telefonlar karşılıklı açılır. İşin parası sizin aranızda kalır, ondan pay almayız.</p>
     </div>
-
-    <div class="how-steps" data-r>
-      <div class="step">
-        <div class="step-n">01</div>
-        <span class="step-emoji">📋</span>
-        <h3 class="step-h">İlan Aç</h3>
-        <p class="step-p">Yük türünü, miktarı, konumu ve tarihi girin. İlan ücretsiz — anında yayınlanır.</p>
-      </div>
-      <div class="step-arrow">→</div>
-      <div class="step">
-        <div class="step-n">02</div>
-        <span class="step-emoji">⚡</span>
-        <h3 class="step-h">Eşleş &amp; Öde</h3>
-        <p class="step-p">Bölgenizdeki sürücüler teklif verir. En uygununu seçin, her taraf 252 ₺ platform ücreti öder.</p>
-      </div>
-      <div class="step-arrow">→</div>
-      <div class="step">
-        <div class="step-n">03</div>
-        <span class="step-emoji">✅</span>
-        <h3 class="step-h">Koordine &amp; Bitir</h3>
-        <p class="step-p">Telefon numaraları paylaşılır. GPS takip başlar. WhatsApp'tan anlık koordinasyon.</p>
-      </div>
+    <div class="hane" id="hane" aria-live="polite" aria-label="Kapalı telefon numarası"></div>
+    <div class="anahtarlar">
+      <label class="anahtar"><input type="checkbox" id="aMusteri"><i></i><span><b>İş sahibi öder</b><small class="ucret">252 ₺</small></span></label>
+      <label class="anahtar"><input type="checkbox" id="aMakineci"><i></i><span><b>Makine sahibi öder</b><small class="ucret">252 ₺</small></span></label>
+      <p id="haneDurum">İkisini de aç, numaraya ne olduğunu gör.</p>
     </div>
-
-    <!-- Dual audience table -->
-    <div class="how-table" data-r>
-      <div class="how-col">
-        <div class="how-col-tag">İnşaat Firması Akışı</div>
-        <div class="how-row">
-          <div class="how-row-n">1</div>
-          <div class="how-row-t"><strong>İlan oluştur</strong> — Yük türü, miktar, tarih, bölge</div>
-        </div>
-        <div class="how-row">
-          <div class="how-row-n">2</div>
-          <div class="how-row-t"><strong>Teklifleri değerlendir</strong> — Bölgenizdeki sürücülerin tekliflerini görün</div>
-        </div>
-        <div class="how-row">
-          <div class="how-row-n">3</div>
-          <div class="how-row-t"><strong>İşi ver &amp; öde</strong> — Güvenli ödeme ile 252 ₺ platform ücreti</div>
-        </div>
-        <div class="how-row">
-          <div class="how-row-n">4</div>
-          <div class="how-row-t"><strong>Canlı takip</strong> — Kamyonu haritada izle, WhatsApp'tan koordine et</div>
-        </div>
-      </div>
-      <div class="how-col">
-        <div class="how-col-tag">Kamyon Sahibi Akışı</div>
-        <div class="how-row">
-          <div class="how-row-n">1</div>
-          <div class="how-row-t"><strong>Profil oluştur</strong> — Araç bilgilerini ve çalışma bölgesini ekle</div>
-        </div>
-        <div class="how-row">
-          <div class="how-row-n">2</div>
-          <div class="how-row-t"><strong>İlanları gör &amp; teklif ver</strong> — Bölgenizdeki aktif ilanları takip et</div>
-        </div>
-        <div class="how-row">
-          <div class="how-row-n">3</div>
-          <div class="how-row-t"><strong>Kabul &amp; öde</strong> — Müşteri onayı sonrası 252 ₺ platform ücreti</div>
-        </div>
-        <div class="how-row">
-          <div class="how-row-n">4</div>
-          <div class="how-row-t"><strong>Konum paylaş</strong> — GPS aktif et, WhatsApp'tan koordine ol</div>
-        </div>
-      </div>
-    </div>
+    <ol class="adim">
+      <li><b>İlan ver</b>Ölçü, yer ve tarih yeter.</li>
+      <li><b>Teklifleri karşılaştır</b>Fiyatı ve makineyi yan yana gör.</li>
+      <li><b>Birini kabul et</b>Hizmet bedeli iyzico ile ödenir.</li>
+      <li><b>Ara, işe başla</b>Karşı tarafın numarası açılır.</li>
+    </ol>
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════
-     METRICS — light section
-═══════════════════════════════════════════════════════ -->
-<section class="metrics">
-  <div class="wrap">
-    <div class="metrics-head">
-      <div class="section-eyebrow dark" data-r>Rakamlar Konuşuyor</div>
-      <h2 class="h2 dark-text" data-r data-d="1">Sektörde <span class="yd">Fark Yaratıyoruz</span></h2>
+<!-- Açık işler -->
+<section class="isler" id="isler">
+  <div class="ic">
+    <div class="iki">
+      <h2>Şu an makine bekleyen işler</h2>
+      <a class="dugme koyu" href="ilanlar.html">Tüm ilanları gör</a>
     </div>
-    <div class="metrics-grid">
-      <div class="mcard" data-r>
-        <div class="mcard-icon">🚛</div>
-        <div class="mcard-val"><span class="count" data-to="500">0</span><span class="y">+</span></div>
-        <div class="mcard-lbl">Aktif Kamyon<br>İstanbul Avrupa Yakası</div>
-        <div class="mcard-note">↑ Bu hafta 47 yeni araç</div>
-      </div>
-      <div class="mcard" data-r data-d="1">
-        <div class="mcard-icon">🎯</div>
-        <div class="mcard-val"><span class="y">%0</span></div>
-        <div class="mcard-lbl">Platform Komisyonu<br>Sabit ücret, başka yok</div>
-        <div class="mcard-note">↑ Sektör ort. %25–40</div>
-      </div>
-      <div class="mcard" data-r data-d="2">
-        <div class="mcard-icon">⚡</div>
-        <div class="mcard-val">4.2<span class="y" style="font-size:1.5rem">dk</span></div>
-        <div class="mcard-lbl">Ort. Eşleşme Süresi<br>İlk tekliften kabule kadar</div>
-        <div class="mcard-note">↑ Eskiden saatler alıyordu</div>
-      </div>
-      <div class="mcard" data-r data-d="3">
-        <div class="mcard-icon">⭐</div>
-        <div class="mcard-val">4.8<span class="y" style="font-size:1.5rem">/5</span></div>
-        <div class="mcard-lbl">Kullanıcı Memnuniyeti<br>340+ değerlendirme</div>
-        <div class="mcard-note">↑ Sektörde en yüksek</div>
-      </div>
-    </div>
+    <div id="isListe" class="is-liste" aria-busy="true"><p class="bos">İlanlar yükleniyor.</p></div>
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════
-     WHY US — dark section
-═══════════════════════════════════════════════════════ -->
-<section class="why">
-  <div class="wrap">
-    <div class="why-head">
-      <div class="section-eyebrow" data-r>Neden hafriyatcim.com</div>
-      <h2 class="h2" data-r data-d="1">Sektörü <span class="y">Yeniden Tasarladık</span></h2>
-      <p class="lead" data-r data-d="2">Hafriyat sektörünün onlarca yıllık sorunlarına nihayet dijital çözümler.</p>
+<!-- Makine sahipleri -->
+<section class="yatan" id="makinen-var">
+  <div class="ic">
+    <h2>Yatan makine ne kaybettiriyor?</h2>
+    <div class="yatan-ic">
+      <div class="yatan-girdi">
+        <label class="ray"><span>Günlük kira bedelin</span><output id="vKira" for="kira">12.000 ₺</output><input id="kira" type="range" min="2000" max="40000" step="500" value="12000"></label>
+        <label class="ray"><span>Ayda boş geçen gün</span><output id="vBos" for="bos">8 gün</output><input id="bos" type="range" min="1" max="26" step="1" value="8"></label>
+      </div>
+      <p class="kayip"><strong id="kayip">96.000 ₺</strong><span>ayda kazanılmayan para</span></p>
     </div>
-    <div class="why-grid" data-r>
-      <div class="wcard">
-        <div class="wcard-num">%0</div>
-        <div class="wcard-icon">💰</div>
-        <h3 class="wcard-h">Komisyon Almıyoruz</h3>
-        <p class="wcard-p">Geleneksel komisyoncular %25–40 alır. Biz sabit 252 ₺ platform ücreti alırız. Kalan kar sizin kalır.</p>
-      </div>
-      <div class="wcard">
-        <div class="wcard-num">4.2dk</div>
-        <div class="wcard-icon">⚡</div>
-        <h3 class="wcard-h">Anlık Eşleşme</h3>
-        <p class="wcard-p">Algoritmamız bölgenizdeki uygun araçları saniyeler içinde bulur. WhatsApp'a bildirim düşer, koordinasyon başlar.</p>
-      </div>
-      <div class="wcard">
-        <div class="wcard-num">GPS</div>
-        <div class="wcard-icon">📍</div>
-        <h3 class="wcard-h">Gerçek Zamanlı Takip</h3>
-        <p class="wcard-p">Kamyonun haritadaki konumunu canlı görün. Şantiyeye kaç dakikaya ulaşacağını dakika dakika bilin.</p>
-      </div>
-      <div class="wcard">
-        <div class="wcard-num">WA</div>
-        <div class="wcard-icon">💬</div>
-        <h3 class="wcard-h">WhatsApp Entegrasyonu</h3>
-        <p class="wcard-p">Uygulama indirmenize gerek yok. WhatsApp üzerinden talep oluşturun, tüm güncellemeler telefonunuza gelsin.</p>
-      </div>
-      <div class="wcard">
-        <div class="wcard-num">🔒</div>
-        <div class="wcard-icon">🛡️</div>
-        <h3 class="wcard-h">Güvenli Escrow Ödeme</h3>
-        <p class="wcard-p">İyzico altyapısıyla ödemeler güvence altında. İş tamamlanana kadar ödeme platforma emanet kalır.</p>
-      </div>
-      <div class="wcard">
-        <div class="wcard-num">7/24</div>
-        <div class="wcard-icon">🌙</div>
-        <h3 class="wcard-h">Gece Gündüz Aktif</h3>
-        <p class="wcard-p">Sistem 7/24 çalışır. Gece yarısı acil tahliye ihtiyacınız olsa bile ilan açabilir, sürücü bulabilirsiniz.</p>
-      </div>
+    <div class="yatan-alt">
+      <p>Makineni ekle, bulunduğun ildeki işleri gör, teklifini kendin belirle.</p>
+      <a class="dugme turuncu genis" href="giris.html?rol=surucu#kayit">Makineni ekle</a>
     </div>
   </div>
 </section>
+</main>
 
-<!-- ═══════════════════════════════════════════════════════
-     TESTIMONIALS — dark section
-═══════════════════════════════════════════════════════ -->
-<section class="testi">
-  <div class="wrap">
-    <div class="testi-head">
-      <div class="section-eyebrow" data-r>Kullanıcılar Söylüyor</div>
-      <h2 class="h2" data-r data-d="1">Söz Değil, <span class="y">Sonuç Konuşuyor</span></h2>
+<footer class="alt">
+  <svg class="kesit" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1000 30"></svg>
+  <div class="ic">
+    <div class="alt-linkler">
+      <div><h3>Platform</h3><a href="ilanlar.html">İlanlar</a><a href="ilan.html">İlan ver</a><a href="giris.html">Giriş yap</a></div>
+      <div><h3>Şirket</h3><a href="hakkimizda.html">Hakkımızda</a><a href="iletisim.html">İletişim</a></div>
+      <div><h3>Sözleşmeler</h3><a href="kullanici-sozlesmesi.html">Kullanıcı sözleşmesi</a><a href="iptal-iade.html">İptal ve iade</a></div>
+      <div><h3>Kişisel veriler</h3><a href="kvkk.html">KVKK</a><a href="gizlilik.html">Gizlilik</a><a href="cerez.html">Çerezler</a></div>
+      <div class="odeme"><img src="logo_ban_colored.svg" alt="iyzico ile öde" height="26"><img src="visa.svg" alt="Visa" height="22"><img src="mastercard.svg" alt="Mastercard" height="22"></div>
     </div>
-    <div class="testi-grid">
-      <div class="tcard" data-r>
-        <div class="tcard-stars">
-          <span class="tcard-star">★</span><span class="tcard-star">★</span>
-          <span class="tcard-star">★</span><span class="tcard-star">★</span><span class="tcard-star">★</span>
-        </div>
-        <div class="tcard-q">"</div>
-        <p class="tcard-text">
-          Eskiden komisyoncuya ayda 40–50 bin lira veriyorduk. Şimdi aynı işi hafriyatcim.com üzerinden yapıyoruz. 3 ayda 180 bin lira tasarruf ettik.
-        </p>
-        <div class="tcard-author">
-          <div class="tcard-av">👷</div>
-          <div>
-            <div class="tcard-name">Mehmet Yıldız</div>
-            <div class="tcard-role">Proje Müdürü — Beylikdüzü İnşaat A.Ş.</div>
-          </div>
-        </div>
-      </div>
-      <div class="tcard" data-r data-d="1">
-        <div class="tcard-stars">
-          <span class="tcard-star">★</span><span class="tcard-star">★</span>
-          <span class="tcard-star">★</span><span class="tcard-star">★</span><span class="tcard-star">★</span>
-        </div>
-        <div class="tcard-q">"</div>
-        <p class="tcard-text">
-          5 kamyonum var, artık hepsini bu platform üzerinden iş alıyorum. Günde 3–4 iş oluyor. Müşteri bulmak için ajans aramıyorum artık.
-        </p>
-        <div class="tcard-author">
-          <div class="tcard-av">🚛</div>
-          <div>
-            <div class="tcard-name">Hasan Çelik</div>
-            <div class="tcard-role">Kamyon Filosu Sahibi — Arnavutköy</div>
-          </div>
-        </div>
-      </div>
-      <div class="tcard" data-r data-d="2">
-        <div class="tcard-stars">
-          <span class="tcard-star">★</span><span class="tcard-star">★</span>
-          <span class="tcard-star">★</span><span class="tcard-star">★</span><span class="tcard-star">★</span>
-        </div>
-        <div class="tcard-q">"</div>
-        <p class="tcard-text">
-          WhatsApp entegrasyonu çok iyi düşünülmüş. Şantiyeden telefonu açıyorum, ilanı veriyorum, 10 dakika sonra kamyon kapıda. GPS takip de müthiş.
-        </p>
-        <div class="tcard-author">
-          <div class="tcard-av">🏗️</div>
-          <div>
-            <div class="tcard-name">Aydın Koca</div>
-            <div class="tcard-role">Şantiye Şefi — Esenyurt Konut Projesi</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════
-     REGIONS — light section
-═══════════════════════════════════════════════════════ -->
-<section class="regions" id="bolgeler">
-  <div class="wrap">
-    <div class="regions-inner">
-      <div class="regions-left">
-        <div class="section-eyebrow dark" data-r>Hizmet Bölgeleri</div>
-        <h2 class="h2 dark-text" data-r data-d="1">
-          İstanbul'un Her Köşesinde <span class="yd">Aktif</span>
-        </h2>
-        <p class="lead dark-text" data-r data-d="2">
-          Avrupa Yakası'nın tüm ilçelerinde aktif araç filomuzla hizmet veriyoruz.
-          Türkiye geneline yayılım yolunda.
-        </p>
-        <a href="/ilanlar.html" class="btn btn-y" data-r data-d="3" style="margin-top:24px;">
-          Tüm İlanları Gör →
-        </a>
-      </div>
-      <div>
-        <div class="regions-chips" data-r>
-          <div class="rchip"><span class="rchip-dot"></span>Arnavutköy</div>
-          <div class="rchip"><span class="rchip-dot"></span>Başakşehir</div>
-          <div class="rchip"><span class="rchip-dot"></span>Esenyurt</div>
-          <div class="rchip"><span class="rchip-dot"></span>Beylikdüzü</div>
-          <div class="rchip"><span class="rchip-dot"></span>Silivri</div>
-          <div class="rchip"><span class="rchip-dot"></span>Büyükçekmece</div>
-          <div class="rchip"><span class="rchip-dot"></span>Sultangazi</div>
-          <div class="rchip"><span class="rchip-dot"></span>Avcılar</div>
-          <div class="rchip"><span class="rchip-dot"></span>Küçükçekmece</div>
-          <div class="rchip"><span class="rchip-dot"></span>Bağcılar</div>
-          <div class="rchip"><span class="rchip-dot"></span>Gaziosmanpaşa</div>
-          <div class="rchip"><span class="rchip-dot"></span>Esenler</div>
-        </div>
-        <p class="regions-note" data-r><strong>47 ilçe</strong> kapsama alanı — ve büyümeye devam ediyoruz</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════
-     FINAL CTA — dark section
-═══════════════════════════════════════════════════════ -->
-<section class="fcta">
-  <div class="wrap">
-    <div class="fcta-inner">
-      <div class="section-eyebrow" data-r style="justify-content:center;margin-bottom:20px;">Hemen Başlayın</div>
-      <h2 class="fcta-h" data-r data-d="1">
-        Türkiye'nin<br><span class="y">Hafriyat Platformuna</span><br>Katılın.
-      </h2>
-      <p class="fcta-sub" data-r data-d="2">
-        İlk ilanınız ücretsiz. Kayıt dakikalar içinde tamamlanır.
-        Komisyoncu olmadan, doğrudan eşleşin.
-      </p>
-      <div class="fcta-btns" data-r data-d="3">
-        <a href="/giris.html" class="btn btn-y btn-lg">
-          Ücretsiz Kayıt Ol →
-        </a>
-        <a href="https://wa.me/905551234567" class="btn btn-wa btn-lg" target="_blank" rel="noopener">
-          💬 WhatsApp ile Başla
-        </a>
-      </div>
-      <p class="fcta-note" data-r data-d="4">
-        Kredi kartı gerekmez · İlan açmak ücretsiz · Eşleşme sonrası 252 ₺
-      </p>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════
-     FOOTER
-═══════════════════════════════════════════════════════ -->
-<footer class="footer">
-  <div class="wrap">
-    <div class="footer-grid">
-      <div>
-        <div class="footer-logo">
-          <div class="footer-logo-mark">🚛</div>
-          hafriyatcim<span class="dot">.com</span>
-        </div>
-        <p class="footer-tagline">
-          Türkiye'nin ilk komisyonsuz hafriyat ve nakliye pazaryeri.
-          İnşaat firmaları ile kamyon sahiplerini dijital olarak buluşturuyoruz.
-        </p>
-        <div class="footer-legal">© 2024 hafriyatcim.com · Tüm hakları saklıdır.</div>
-      </div>
-      <div>
-        <div class="footer-col-h">Platform</div>
-        <ul class="footer-links">
-          <li><a href="/ilanlar.html">İlanlar</a></li>
-          <li><a href="/giris.html">Giriş Yap</a></li>
-          <li><a href="/giris.html">Kayıt Ol</a></li>
-          <li><a href="/dashboard.html">Dashboard</a></li>
-        </ul>
-      </div>
-      <div>
-        <div class="footer-col-h">Şirket</div>
-        <ul class="footer-links">
-          <li><a href="/hakkimizda.html">Hakkımızda</a></li>
-          <li><a href="/iletisim.html">İletişim</a></li>
-          <li><a href="#">Blog</a></li>
-          <li><a href="#">Kariyer</a></li>
-        </ul>
-      </div>
-      <div>
-        <div class="footer-col-h">Destek</div>
-        <ul class="footer-links">
-          <li><a href="#">Yardım Merkezi</a></li>
-          <li><a href="#">Gizlilik Politikası</a></li>
-          <li><a href="#">Kullanım Koşulları</a></li>
-          <li><a href="https://wa.me/905551234567">WhatsApp Destek</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <div class="footer-copy">Türkiye'nin hafriyat sektörünü dijitalleştiriyoruz — İstanbul'dan başlayarak.</div>
-      <div class="footer-badges">
-        <div class="fbadge">🔒 SSL</div>
-        <div class="fbadge">📱 PWA</div>
-        <img src="logo_ban_colored.svg" alt="iyzico güvenli ödeme" style="height:28px;border-radius:5px;display:block;">
-        <img src="visa.svg" alt="Visa" style="height:22px;border-radius:4px;display:block;">
-        <img src="mastercard.svg" alt="Mastercard" style="height:22px;border-radius:4px;display:block;">
-      </div>
-    </div>
+    <svg class="dev" viewBox="0 0 1000 168" role="img" aria-label="hafriyatcim.com"><text x="0" y="118" textLength="1000" lengthAdjust="spacingAndGlyphs">hafriyatcim<tspan>.com</tspan></text></svg>
   </div>
 </footer>
 
-<!-- Floating WhatsApp -->
-<a href="https://wa.me/905551234567" class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp">
-  <span>💬</span>
-  <span>WhatsApp Destek</span>
-</a>
-
-<script src="api.js"></script>
-<script>
-  // ── NAV SCROLL ──
-  const nav = document.getElementById('nav');
-  window.addEventListener('scroll', () => {
-    nav.classList.toggle('solid', window.scrollY > 48);
-  }, { passive: true });
-
-  // ── REVEAL ANIMATIONS ──
-  const revealIO = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('vis');
-        revealIO.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.08, rootMargin: '0px 0px -50px 0px' });
-  document.querySelectorAll('[data-r]').forEach(el => revealIO.observe(el));
-
-  // ── COUNTER ANIMATIONS ──
-  const counterIO = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (!e.isIntersecting) return;
-      const el = e.target;
-      const target = parseInt(el.dataset.to, 10);
-      const dur = 1600;
-      const start = performance.now();
-      const tick = (now) => {
-        const p = Math.min((now - start) / dur, 1);
-        const ease = 1 - Math.pow(1 - p, 3);
-        el.textContent = Math.round(target * ease);
-        if (p < 1) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-      counterIO.unobserve(el);
-    });
-  }, { threshold: 0.5 });
-  document.querySelectorAll('.count').forEach(el => counterIO.observe(el));
-
-  // ── WHATSAPP FORMS ──
-  document.getElementById('btn-musteri-wa')?.addEventListener('click', () => {
-    const bolge = document.getElementById('q-bolge')?.value || '';
-    const miktar = document.getElementById('q-miktar')?.value || '';
-    const tarih = document.getElementById('q-tarih')?.value || '';
-    const tel = document.getElementById('q-tel')?.value || '';
-    const msg = encodeURIComponent(
-      `Merhaba, hafriyatcim.com'dan talep oluşturuyorum.\n\nBölge: ${bolge || 'Belirtilmedi'}\nMiktar: ${miktar ? miktar + ' m³' : 'Belirtilmedi'}\nTarih: ${tarih || 'Belirtilmedi'}\nTelefon: ${tel || 'Belirtilmedi'}`
-    );
-    window.open(`https://wa.me/905551234567?text=${msg}`, '_blank');
-  });
-
-  document.getElementById('btn-surucu-wa')?.addEventListener('click', () => {
-    const arac = document.getElementById('q-arac')?.value || '';
-    const bolge = document.getElementById('q-surucu-bolge')?.value || '';
-    const wa = document.getElementById('q-wa')?.value || '';
-    const msg = encodeURIComponent(
-      `Merhaba, hafriyatcim.com'a sürücü kaydı olmak istiyorum.\n\nAraç Tipi: ${arac || 'Belirtilmedi'}\nÇalışma Bölgesi: ${bolge || 'Belirtilmedi'}\nWhatsApp: ${wa || 'Belirtilmedi'}`
-    );
-    window.open(`https://wa.me/905551234567?text=${msg}`, '_blank');
-  });
-
-  // ── AUTH STATE ──
-  if (typeof getUser === 'function') {
-    const u = getUser();
-    if (u) {
-      document.querySelectorAll('a[href="/giris.html"]').forEach(a => {
-        a.href = '/dashboard.html';
-        if (a.textContent.includes('Başla') || a.textContent.includes('Kayıt')) {
-          a.textContent = 'Dashboard →';
-        }
-      });
-    }
-  }
-</script>
+<script type="module" src="js/ana.js"></script>
 </body>
 </html>

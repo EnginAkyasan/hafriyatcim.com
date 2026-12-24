@@ -2,6 +2,7 @@ const express = require('express');
 const { v4: uuidv4 } = require('uuid');
 const db = require('../db/database');
 const { authMiddleware, adminMiddleware } = require('../middleware/auth');
+const { PLATFORM_FEE } = require('../services/iyzico');
 
 const router = express.Router();
 
@@ -26,7 +27,8 @@ router.get('/istatistik', async (req, res) => {
       toplamSiparis,
       tamamlananSiparis,
       buAySiparis,
-      basariliOdemeler,
+      musteriOdemesi,
+      surucuOdemesi,
     ] = await Promise.all([
       db.count('users', {}),
       db.count('users', { rol: 'MUSTERI' }),
@@ -34,15 +36,14 @@ router.get('/istatistik', async (req, res) => {
       db.count('ilanlar', {}),
       db.count('ilanlar', { durum: 'AKTIF' }),
       db.count('siparisler', {}),
-      db.count('siparisler', { durum: 'TESLIM_EDILDI' }),
+      db.count('siparisler', { durum: { $in: ['TESLIM_EDILDI', 'TAMAMLANDI'] } }),
       db.count('siparisler', { created_at: { $gte: buAyBaslangic } }),
-      db.find('odemeler', { durum: 'BASARILI' }, {}),
+      // Platform ücreti sipariş üzerinde tutulur: her taraf ödediğinde *_odeme_durumu ODENDI olur
+      db.count('siparisler', { musteri_odeme_durumu: 'ODENDI' }),
+      db.count('siparisler', { surucu_odeme_durumu: 'ODENDI' }),
     ]);
 
-    const toplamCiro = basariliOdemeler.reduce(
-      (acc, o) => acc + (parseFloat(o.tutar) || 0),
-      0
-    );
+    const toplamCiro = (musteriOdemesi + surucuOdemesi) * PLATFORM_FEE.total;
 
     res.json({
       kullanicilar: {

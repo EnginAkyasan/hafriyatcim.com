@@ -54,8 +54,11 @@ const find = (collection, query, options = {}) => {
 };
 
 const insert = (collection, doc) => {
+  // created_at vermeyen kayıtlar (sipariş, teklif, bildirim...) tarihsiz kalıp sıralama ve
+  // aylık sayımları bozuyordu; eksikse burada eklenir.
+  const kayit = { created_at: new Date().toISOString(), ...doc };
   return new Promise((resolve, reject) => {
-    stores[collection].insert(doc, (err, newDoc) => {
+    stores[collection].insert(kayit, (err, newDoc) => {
       if (err) reject(err);
       else resolve(newDoc);
     });

@@ -44,13 +44,12 @@ const yerlestir = (el, [x, y], gor) => { el.style.transform = `translate(${x.toF
 const etiketEl = { en: $('oEn'), boy: $('oBoy'), der: $('oDer') }, kose = $('kose');
 try {
   saha = new KaziSahnesi($('kaziKanvas'), {
-    renk: { fon: '#f26b1d', yer: '#f26b1d', cizgi: '#4a1a06', olcu: '#ffffff', ton: ['#ffffff', '#2a1d18', '#20313a', '#c4bfb9', '#7a3418'], kat: ['#5b2a14', '#d8874a', '#a3431d', '#6a2513', '#45302b'] },
     etiket(p, gor) {
       for (const k in etiketEl) yerlestir(etiketEl[k], [p[k][0] - (k === 'en' ? 30 : k === 'der' ? 40 : -10), p[k][1] - (k === 'der' ? 46 : -4)], gor);
       yerlestir(kose, p.kose, gor); kose.style.pointerEvents = gor ? 'auto' : 'none';
     },
   });
-  const duzen = () => { saha.kaymaX = innerWidth > 760 ? .27 : -.12; saha.kaymaY = innerWidth > 760 ? -.1 : -.36; saha.kaydir = Math.max(0, scrollY / ($('sahne').offsetHeight*1.15)); saha.iste(); };
+  const duzen = () => { saha.kaymaX = innerWidth > 760 ? .34 : -.12; saha.kaymaY = innerWidth > 760 ? -.2 : -.42; saha.kaydir = Math.max(0, scrollY / ($('sahne').offsetHeight*1.15)); saha.iste(); };
   addEventListener('scroll', duzen, { passive: true }); addEventListener('resize', duzen); duzen();
   $('sahne').addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && !saha.tutuluyor) saha.fare = [e.clientX/innerWidth*2-1, e.clientY/innerHeight*2-1]; });
   // köşeden çekerek çizme
@@ -92,7 +91,7 @@ new IntersectionObserver(([e], o) => {
   if (!e.isIntersecting) return; o.disconnect();
   try {
     const k = $('makineKanvas'), secili = [...liste.children].findIndex(b => b.getAttribute('aria-selected') === 'true');
-    vitrin = new MakineSahnesi(k, { ilk: MAKINE[secili][0], renk: { fon: '#e9eae8', yer: '#e1e3e0', cizgi: '#55585a', ton: ['#f47216', '#2b2c2e', '#2b4a59', '#a4aaad', '#7a5236'] } });
+    vitrin = new MakineSahnesi(k, { ilk: MAKINE[secili][0] });
     const d = () => { vitrin.kaymaX = innerWidth > 760 ? .36 : 0; vitrin.kaymaY = innerWidth > 760 ? -.12 : 0; vitrin.iste(); }; d(); addEventListener('resize', d);
     let x0 = 0, t0 = 0;
     k.addEventListener('pointerdown', e => { vitrin.tut = true; vitrin.hiz = 0; x0 = e.clientX; t0 = e.timeStamp; k.setPointerCapture(e.pointerId); });
@@ -118,6 +117,8 @@ function kayip() {
 }
 $('kira').addEventListener('input', kayip); $('bos').addEventListener('input', kayip); kayip();
 
+document.querySelector('.menu').addEventListener('click', e => { if (e.target.tagName === 'A') e.currentTarget.open = false; });
+
 // ── Canlı veriler ──
 const API = ['localhost', '127.0.0.1'].includes(location.hostname) && location.port !== '5050' && !window.ORNEK_ILAN ? `http://${location.hostname}:5050/api` : '/api';
 const BIRIM = { saat: 'saat', gun: 'gün', hafta: 'hafta', ay: 'ay', sefer: 'sefer', ton: 'ton', m3: 'm³', adet: 'adet' };
@@ -139,4 +140,4 @@ else {
     .catch(() => { $('isListe').removeAttribute('aria-busy'); $('isListe').innerHTML = '<p class="bos">İlanlar şu an yüklenemedi. Sayfayı yenile ya da tüm ilanlar sayfasını aç.</p>'; });
   fetch(API + '/odeme/bilgi').then(r => r.ok ? r.json() : null).then(d => { if (d && d.toplam) document.querySelectorAll('.ucret').forEach(e => { e.textContent = tr(+d.toplam, 2) + ' ₺'; }); }).catch(() => {});
 }
-try { const u = JSON.parse(localStorage.getItem('user') || 'null'); if (u) { $('girisLink').textContent = 'Panelim'; $('girisLink').href = 'dashboard.html'; } } catch {}
+try { const u = JSON.parse(localStorage.getItem('user') || 'null'); if (u) { $('girisLink').textContent = 'Panelim'; $('girisLink').href = 'dashboard.html'; const m = document.querySelector('[data-panel]'); m.textContent = 'Panelim'; m.href = 'dashboard.html'; } } catch {}

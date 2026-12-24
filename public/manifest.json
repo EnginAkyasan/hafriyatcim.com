@@ -1,14 +1,17 @@
 {
   "name": "hafriyatcim.com",
   "short_name": "Hafriyatcım",
-  "description": "Hafriyat ve nakliye sektörünün dijital pazarı. İnşaat firmaları ve tırcıları buluşturuyoruz.",
+  "description": "Kazı, nakliye ve iş makinesi kiralama ilanları.",
   "start_url": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#08080f",
-  "theme_color": "#f97316",
+  "background_color": "#0e0907",
+  "theme_color": "#0e0907",
   "lang": "tr",
-  "categories": ["business", "productivity"],
+  "categories": [
+    "business",
+    "productivity"
+  ],
   "icons": [
     {
       "src": "logo.png",
@@ -26,18 +29,28 @@
   "screenshots": [],
   "shortcuts": [
     {
-      "name": "İlan Aç",
-      "short_name": "İlan Aç",
-      "description": "Yeni hafriyat ilanı oluştur",
-      "url": "/ilanlar.html",
-      "icons": [{ "src": "logo.png", "sizes": "192x192" }]
+      "name": "İlan ver",
+      "short_name": "İlan ver",
+      "description": "İş ya da makine ilanı ver",
+      "url": "/ilan.html",
+      "icons": [
+        {
+          "src": "logo.png",
+          "sizes": "192x192"
+        }
+      ]
     },
     {
       "name": "İlanları Gör",
       "short_name": "İlanlar",
       "description": "Aktif ilanları incele ve teklif ver",
       "url": "/ilanlar.html",
-      "icons": [{ "src": "logo.png", "sizes": "192x192" }]
+      "icons": [
+        {
+          "src": "logo.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }
