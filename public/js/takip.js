@@ -8,14 +8,14 @@ async function liste() {
   if (!jeton()) return alan.append(el('section', { class: 'kutu dar' }, el('h2', {}, 'Kendi işini izle'), el('p', {}, 'Takip, iki tarafın da ödemesini yaptığı işlerde açılır. Konumu yalnızca o işin tarafları görür.'), el('div', { class: 'dugmeler', style: 'margin-top:18px' }, el('a', { class: 'dugme turuncu', href: 'giris.html?redirect=/takip.html' }, 'Giriş yap'), el('a', { class: 'dugme kenarli', href: 'ilan.html' }, 'İlan ver'))));
   const l = (await istek('/siparisler/benim?limit=100')).siparisler.filter(s => ACIK.includes(s.durum));
   if (l.length === 1) return location.replace('takip.html?siparis=' + l[0].id);
-  alan.append(l.length ? el('section', { class: 'kutu dar' }, el('h2', {}, 'Hangi iş?'), el('div', { class: 'satirlar' }, l.map(s => el('div', { class: 'satir' }, el('div', {}, el('b', {}, s.ilan_baslik), el('p', {}, s.ilan_yuklenecek || '')), el('div', { class: 'satir-sag' }, durum(s.durum, true), el('a', { href: 'takip.html?siparis=' + s.id }, 'Haritayı aç')))))) : el('p', { class: 'bos' }, 'Şu an izlenecek işin yok. ', el('a', { href: 'dashboard.html#isler' }, 'İşlerim')));
+  alan.append(l.length ? el('section', { class: 'kutu dar' }, el('h2', {}, 'Hangi iş?'), el('div', { class: 'satirlar' }, l.map(s => el('div', { class: 'satir' }, el('div', {}, el('b', {}, s.ilan_baslik), el('p', {}, (s.kiralama ? s.baslangic_konum : s.ilan_yuklenecek) || '')), el('div', { class: 'satir-sag' }, durum(s.durum, true), el('a', { href: 'takip.html?siparis=' + s.id }, 'Haritayı aç')))))) : el('p', { class: 'bos' }, 'Şu an izlenecek işin yok. ', el('a', { href: 'dashboard.html#isler' }, 'İşlerim')));
 }
 
 async function tek() {
   if (!girisGerekli()) return;
   const s = await istek('/siparisler/' + encodeURIComponent(id)), surucu = s.surucu_id === ben?.id, ad = surucu ? s.musteri_ad : s.surucu_ad, tel = surucu ? s.musteri_telefon : s.surucu_telefon;
   const gecmis = (await istek(`/siparisler/${s.id}/konum-gecmisi`)).konumlar.map(k => ({ ...k, zaman: k.created_at }));
-  $('#bas').textContent = s.ilan?.baslik || 'Canlı takip'; $('#ozet').textContent = [s.baslangic_konum || s.ilan?.konum_dan, s.hedef_konum || s.ilan?.konum_a].filter(Boolean).join(' - ');
+  $('#bas').textContent = s.ilan?.baslik || 'Canlı takip'; $('#ozet').textContent = [s.baslangic_konum || s.ilan?.konum_dan, s.hedef_konum || (!s.kiralama && s.ilan?.konum_a)].filter(Boolean).join(' - ');
   const kutu = el('div', { class: 'harita', role: 'region', 'aria-label': 'Harita' }), son = el('p', { class: 'son', role: 'status' }), hiz = el('p'), dg = el('div', { class: 'dugmeler' }), dur = el('p', {}, durum(s.durum, true));
   alan.replaceChildren(el('div', { class: 'detay takip' }, kutu, el('aside', { class: 'detay-sag' }, el('section', { class: 'kutu' }, el('h2', {}, surucu ? 'Konumunu paylaş' : ad || 'Makine sahibi'), dur, son, hiz, dg))));
   const h = L.map(kutu, { zoomControl: true }).setView([39.1, 35.2], 6); h.attributionControl.setPrefix(false); L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(h);

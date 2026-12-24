@@ -83,28 +83,17 @@ router.get('/:id', async (req, res) => {
     const ilan = await db.findOne('ilanlar', { id: req.params.id });
     if (!ilan) return res.status(404).json({ hata: 'İlan bulunamadı.' });
 
-    const [musteri, teklifler] = await Promise.all([
+    // Bu uç herkese açık: tekliflerin ve taleplerin kendisi değil yalnızca sayısı döner.
+    // İlan sahibi içeriği /teklifler/ilan/:id ya da /talepler/benim üzerinden, yetkiyle okur.
+    const [musteri, teklif_sayisi] = await Promise.all([
       db.findOne('users', { id: ilan.user_id }),
-      db.find('teklifler', { ilan_id: ilan.id }, { sort: { created_at: -1 } }),
+      db.count('teklifler', { ilan_id: ilan.id }),
     ]);
-
-    const tekliflerDetay = await Promise.all(
-      teklifler.map(async (t) => {
-        const surucu = await db.findOne('users', { id: t.surucu_id });
-        return {
-          ...t,
-          surucu_ad: surucu ? surucu.ad : null,
-          // Telefon yalnızca her iki taraf ödeme yaptıktan sonra sipariş üzerinden paylaşılır
-          surucu_rating: surucu ? surucu.rating : 0,
-        };
-      })
-    );
 
     res.json({
       ...ilan,
       musteri_ad: musteri ? musteri.ad : null,
-      teklif_sayisi: tekliflerDetay.length,
-      teklifler: tekliflerDetay,
+      teklif_sayisi,
     });
   } catch (err) {
     console.error('İlan detayı hatası:', err);
@@ -183,6 +172,10 @@ router.post('/', authMiddleware, async (req, res) => {
       toprak:'Toprak', kum:'Kum', cakil:'Çakıl', moloz:'Moloz',
       hafriyat:'Hafriyat', beton:'Hazır Beton', asfalt:'Asfalt', kaya:'Kaya/Taş', diger:'Diğer',
     };
+
+    if (ilan_tipi === 'TEKLIF' && req.user.rol !== 'SURUCU') {
+      return res.status(403).json({ hata: 'Kiralık makine ilanını yalnızca makine sahibi hesapları verebilir.' });
+    }
 
     let autoBaslik = baslik;
     if (!autoBaslik) {

@@ -14,6 +14,7 @@ const db = require('../db/database');
 const { authMiddleware } = require('../middleware/auth');
 const { initiate3DPayment, verify3DPayment, simulatePayment, isConfigured, PLATFORM_FEE } = require('../services/iyzico');
 const sms = require('../services/sms');
+const { TUR: KIRALAMA, bugun } = require('../services/kiralama');
 
 const router = express.Router();
 
@@ -38,11 +39,18 @@ router.post('/musteri/:teklifId', authMiddleware, async (req, res) => {
 
     const teklif = await db.findOne('teklifler', { id: req.params.teklifId });
     if (!teklif) return res.status(404).json({ hata: 'Teklif bulunamadı.' });
-    if (teklif.durum !== 'BEKLIYOR') return res.status(400).json({ hata: 'Bu teklif artık geçerli değil.' });
+    // Kiralama talebinde ödeyen, talebi gönderen iş sahibidir ve makine sahibinin önceden kabul etmesi gerekir
+    const kiralama = teklif.tur === KIRALAMA;
 
     const ilan = await db.findOne('ilanlar', { id: teklif.ilan_id });
     if (!ilan) return res.status(404).json({ hata: 'İlan bulunamadı.' });
-    if (ilan.user_id !== req.user.id) return res.status(403).json({ hata: 'Bu işlemi yapamazsınız.' });
+    if ((kiralama ? teklif.musteri_id : ilan.user_id) !== req.user.id) return res.status(403).json({ hata: 'Bu işlemi yapamazsınız.' });
+    if (teklif.durum !== (kiralama ? 'ONAY' : 'BEKLIYOR')) {
+      return res.status(400).json({ hata: kiralama ? 'Bu talep ödemeye açık değil.' : 'Bu teklif artık geçerli değil.' });
+    }
+    if (kiralama && teklif.baslangic_tarihi < bugun()) {
+      return res.status(400).json({ hata: 'Talebin başlangıç tarihi geçti. Yeni tarihle tekrar talep gönder.' });
+    }
 
     // Zaten ödeme yapıldı mı?
     const mevcutSiparis = await db.findOne('siparisler', {
@@ -279,17 +287,22 @@ router.get('/durum/:siparisId', authMiddleware, async (req, res) => {
 // ─── ÖZEL: Müşteri ödeme başarılı iş akışı ───────────────────────────────────
 async function _musteriOdemeBasarili(conversationId, musteriId, teklif, ilan, odemeId, io) {
   try {
+    const kiralama = teklif.tur === KIRALAMA;
+
     // 1. Teklife KABUL ver (ilan sahibi ödedi = işi vermek istiyor)
     await db.update('teklifler', { id: teklif.id }, { $set: { durum: 'KABUL' } });
 
-    // 2. Diğer teklifleri reddet
-    await db.update('teklifler',
-      { ilan_id: teklif.ilan_id, id: { $ne: teklif.id }, durum: 'BEKLIYOR' },
-      { $set: { durum: 'RED' } }, { multi: true }
-    );
+    // Kiralık makine başka tarihlerde yeniden kiralanabilir: diğer talepler ve ilan açık kalır
+    if (!kiralama) {
+      // 2. Diğer teklifleri reddet
+      await db.update('teklifler',
+        { ilan_id: teklif.ilan_id, id: { $ne: teklif.id }, durum: 'BEKLIYOR' },
+        { $set: { durum: 'RED' } }, { multi: true }
+      );
 
-    // 3. İlanı kapat
-    await db.update('ilanlar', { id: teklif.ilan_id }, { $set: { durum: 'KAPALI' } });
+      // 3. İlanı kapat
+      await db.update('ilanlar', { id: teklif.ilan_id }, { $set: { durum: 'KAPALI' } });
+    }
 
     // 4. Sipariş oluştur veya güncelle
     const mevcutSiparis = await db.findOne('siparisler', { teklif_id: teklif.id });
@@ -312,8 +325,18 @@ async function _musteriOdemeBasarili(conversationId, musteriId, teklif, ilan, od
         musteri_id: musteriId,
         surucu_id: teklif.surucu_id,
         toplam_tutar: PLATFORM_FEE.total,
-        baslangic_konum: ilan?.konum_dan,
-        hedef_konum: ilan?.konum_a,
+        ...(kiralama ? {
+          kiralama: true,
+          baslangic_konum: teklif.is_yeri,
+          hedef_konum: null,
+          baslangic_tarihi: teklif.baslangic_tarihi,
+          bitis_tarihi: teklif.bitis_tarihi,
+          sure: teklif.sure,
+          sure_birimi: teklif.sure_birimi,
+        } : {
+          baslangic_konum: ilan?.konum_dan,
+          hedef_konum: ilan?.konum_a,
+        }),
         durum: 'BEKLIYOR_SURUCU',
         musteri_odeme_durumu: 'ODENDI',
         surucu_odeme_durumu: 'BEKLIYOR',
@@ -330,8 +353,8 @@ async function _musteriOdemeBasarili(conversationId, musteriId, teklif, ilan, od
       id: uuidv4(),
       user_id: teklif.surucu_id,
       turu: 'ISI_AL_DAVETI',
-      baslik: '🎉 Size İş Teklifi Var!',
-      icerik: `"${ilan?.baslik || 'Hafriyat İlanı'}" ilanı için işi almak ister misiniz? Dashboard'dan "İşi Al" butonuna tıklayın. (252₺)`,
+      baslik: kiralama ? 'İş sahibi ödedi, sıra sende' : '🎉 Size İş Teklifi Var!',
+      icerik: kiralama ? `"${ilan?.baslik || 'Makine'}" için kabul ettiğin talebin ücreti ödendi. İşi al, numaralarınız açılsın.` : `"${ilan?.baslik || 'Hafriyat İlanı'}" ilanı için işi almak ister misiniz? Dashboard'dan "İşi Al" butonuna tıklayın. (252₺)`,
       okundu: false,
       ilgili_id: siparisId,
     });
@@ -341,13 +364,17 @@ async function _musteriOdemeBasarili(conversationId, musteriId, teklif, ilan, od
     const musteri = await db.findOne('users', { id: musteriId });
 
     if (surucu?.telefon) {
-      await sms.sendIsiAlDavet(surucu.telefon, musteri, ilan?.baslik || 'Hafriyat İlanı');
+      if (kiralama) {
+        await sms.sendSMS(surucu.telefon, `"${ilan?.baslik || 'Makine'}" için kabul ettiğin talebin ücreti ödendi. Giriş yapıp işi al, numaralarınız açılsın.\nhafriyatcim.com`);
+      } else {
+        await sms.sendIsiAlDavet(surucu.telefon, musteri, ilan?.baslik || 'Hafriyat İlanı');
+      }
     }
 
     // 7. Socket bildirim
     if (io) {
       io.to(`kullanici_${teklif.surucu_id}`).emit('yeni_bildirim', {
-        baslik: '🎉 Size İş Teklifi Var!',
+        baslik: kiralama ? 'İş sahibi ödedi, sıra sende' : '🎉 Size İş Teklifi Var!',
         tip: 'ISI_AL_DAVETI',
         siparis_id: siparisId,
       });
@@ -389,8 +416,8 @@ async function _suruciOdemeBasarili(conversationId, suruciId, siparis, ilan, ode
     const bildirimler = [
       {
         user_id: siparis.musteri_id,
-        baslik: '✅ Anlaşma Tamam! Tırcı Telefonu SMS ile Gönderildi',
-        icerik: `${surucu?.ad || 'Tırcı'} işinizi kabul etti. Telefon: ${surucu?.telefon || '—'}`,
+        baslik: '✅ Anlaşma tamam, makine sahibinin numarası açıldı',
+        icerik: `${surucu?.ad || 'Makine sahibi'} işinizi kabul etti. Telefon: ${surucu?.telefon || '—'}`,
       },
       {
         user_id: suruciId,

@@ -84,6 +84,7 @@ app.use('/api/auth', require('./routes/auth'));
 app.use('/api/auth', require('./routes/google-auth'));
 app.use('/api/ilanlar', require('./routes/ilanlar'));
 app.use('/api/teklifler', require('./routes/teklifler'));
+app.use('/api/talepler', require('./routes/talepler'));
 app.use('/api/siparisler', require('./routes/siparisler'));
 app.use('/api/mesajlar', require('./routes/mesajlar'));
 app.use('/api/bildirimler', require('./routes/bildirimler'));

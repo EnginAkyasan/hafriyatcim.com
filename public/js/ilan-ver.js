@@ -48,11 +48,12 @@ f.addEventListener('submit', async e => {
   e.preventDefault(); const v = topla(), dur = (m, a) => { uyari.textContent = m; a.focus(); };
   if (!v.il) return dur('İlanın hangi ilde olduğunu seç.', f.il); if (v.bitis_tarihi && v.baslama_tarihi && v.bitis_tarihi < v.baslama_tarihi) return dur('Bitiş tarihi başlangıçtan önce olamaz.', f.bitis_tarihi);
   if (!jeton()) { taslakYaz(); return giriseGit(); }
+  if (v.ilan_tipi === 'TEKLIF' && kullanici()?.rol !== 'SURUCU') return dur('Kiralık makine ilanını yalnızca makine sahibi hesapları verebilir.', $('[name=ilan_tipi]:checked'));
   const b = $('#gonder'); b.disabled = true; b.textContent = 'Yayınlanıyor';
   try {
     const yeni = fotolar.filter(x => !x.url); if (yeni.length) { const { urls } = await istek('/ilanlar/foto-upload', { yontem: 'POST', veri: { fotograflar: yeni.map(x => x.veri) } }); yeni.forEach((x, i) => { x.url = urls[i]; }); }
     const { ilan } = await istek('/ilanlar', { yontem: 'POST', veri: { ...v, fotograflar: fotolar.map(x => x.url).filter(Boolean) } });
     sessionStorage.removeItem(TASLAK); sessionStorage.removeItem('kaziPlani');
-    $('main').replaceChildren(el('section', { class: 'bant' }, el('div', { class: 'ic' }, el('h1', {}, 'İlanın yayında'), el('p', {}, v.ilan_tipi === 'TALEP' ? 'Teklif geldikçe panelinde görürsün. Beğendiğine işi verirsin.' : 'İş sahipleri sana mesajla ulaşacak.'), el('div', { class: 'dugmeler', style: 'margin-top:26px' }, el('a', { class: 'dugme turuncu genis', href: 'ilan-detay.html?id=' + ilan.id }, 'İlanı gör'), el('a', { class: 'dugme cam genis', href: 'dashboard.html' }, 'Panele git'))), kesit())); scrollTo(0, 0);
+    $('main').replaceChildren(el('section', { class: 'bant' }, el('div', { class: 'ic' }, el('h1', {}, 'İlanın yayında'), el('p', {}, v.ilan_tipi === 'TALEP' ? 'Teklif geldikçe panelinde görürsün. Beğendiğine işi verirsin.' : 'Talep geldikçe panelinde görürsün. Uygun olanı kabul edersin.'), el('div', { class: 'dugmeler', style: 'margin-top:26px' }, el('a', { class: 'dugme turuncu genis', href: 'ilan-detay.html?id=' + ilan.id }, 'İlanı gör'), el('a', { class: 'dugme cam genis', href: 'dashboard.html' }, 'Panele git'))), kesit())); scrollTo(0, 0);
   } catch (x) { uyari.textContent = x.message; b.disabled = false; b.textContent = 'İlanı yayınla'; }
 });

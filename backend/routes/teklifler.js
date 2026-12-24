@@ -3,6 +3,7 @@ const { v4: uuidv4 } = require('uuid');
 const db = require('../db/database');
 const { authMiddleware } = require('../middleware/auth');
 const sms = require('../services/sms');
+const { TUR: KIRALAMA } = require('../services/kiralama'); // kiralama talepleri aynı koleksiyonda, bkz. talepler.js
 
 const router = express.Router();
 
@@ -13,7 +14,7 @@ router.get('/benim', authMiddleware, async (req, res) => {
       return res.status(403).json({ hata: 'Yalnızca sürücüler kendi tekliflerini görebilir.' });
     }
 
-    const teklifler = await db.find('teklifler', { surucu_id: req.user.id }, { sort: { created_at: -1 } });
+    const teklifler = await db.find('teklifler', { surucu_id: req.user.id, tur: { $ne: KIRALAMA } }, { sort: { created_at: -1 } });
 
     const tekliflerDetay = await Promise.all(
       teklifler.map(async (teklif) => {
@@ -53,7 +54,7 @@ router.get('/musteri', authMiddleware, async (req, res) => {
     // Tüm ilanlar için teklifleri çek
     const tumTeklifler = [];
     for (const ilan of ilanlar) {
-      const teklifler = await db.find('teklifler', { ilan_id: ilan.id }, { sort: { created_at: -1 } });
+      const teklifler = await db.find('teklifler', { ilan_id: ilan.id, tur: { $ne: KIRALAMA } }, { sort: { created_at: -1 } });
       for (const t of teklifler) {
         const gonderen = await db.findOne('users', { id: t.surucu_id });
         tumTeklifler.push({
@@ -90,7 +91,7 @@ router.get('/ilan/:ilanId', authMiddleware, async (req, res) => {
 
     const teklifler = await db.find(
       'teklifler',
-      { ilan_id: req.params.ilanId },
+      { ilan_id: req.params.ilanId, tur: { $ne: KIRALAMA } },
       { sort: { created_at: -1 } }
     );
 
@@ -129,6 +130,7 @@ router.post('/', authMiddleware, async (req, res) => {
     const ilan = await db.findOne('ilanlar', { id: ilan_id });
     if (!ilan) return res.status(404).json({ hata: 'İlan bulunamadı.' });
     if (ilan.durum !== 'AKTIF') return res.status(400).json({ hata: 'Bu ilana artık teklif verilemez.' });
+    if (ilan.ilan_tipi === 'TEKLIF') return res.status(400).json({ hata: 'Kiralık makine ilanına teklif verilmez.' });
 
     const mevcutTeklif = await db.findOne('teklifler', { ilan_id, surucu_id: req.user.id });
     if (mevcutTeklif) return res.status(409).json({ hata: 'Bu ilana zaten bir teklif verdiniz.' });
@@ -189,7 +191,7 @@ router.post('/', authMiddleware, async (req, res) => {
 // PUT /api/teklifler/:id/red - Teklifi reddet
 router.put('/:id/red', authMiddleware, async (req, res) => {
   try {
-    const teklif = await db.findOne('teklifler', { id: req.params.id });
+    const teklif = await db.findOne('teklifler', { id: req.params.id, tur: { $ne: KIRALAMA } });
     if (!teklif) {
       return res.status(404).json({ hata: 'Teklif bulunamadı.' });
     }

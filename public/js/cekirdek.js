@@ -56,7 +56,7 @@ export const ARAC = { kepce: 'Ekskavatör', beko: 'Beko loder', damperli: 'Dampe
 export const YUK = { toprak: 'Toprak', kum: 'Kum', cakil: 'Çakıl', moloz: 'Moloz', hafriyat: 'Hafriyat', beton: 'Hazır beton', asfalt: 'Asfalt', kaya: 'Kaya, taş', diger: 'Diğer' };
 export const BIRIM = { saat: 'saat', gun: 'gün', hafta: 'hafta', ay: 'ay', sefer: 'sefer', ton: 'ton', m3: 'm³', adet: 'adet' };
 export const DURUM = {
-  AKTIF: ['Yayında', 'iyi'], KAPALI: ['Kapandı', ''], IPTAL: ['İptal', 'kotu'], BEKLIYOR: ['Yanıt bekliyor', 'bekle'], KABUL: ['Kabul edildi', 'iyi'], RED: ['Reddedildi', 'kotu'],
+  AKTIF: ['Yayında', 'iyi'], KAPALI: ['Kapandı', ''], IPTAL: ['İptal', 'kotu'], BEKLIYOR: ['Yanıt bekliyor', 'bekle'], KABUL: ['Kabul edildi', 'iyi'], RED: ['Reddedildi', 'kotu'], ONAY: ['Kabul edildi, ödemen bekleniyor', 'bekle'], ONAY_GELEN: ['İş sahibinin ödemesi bekleniyor', 'bekle'], VAZGECTI: ['Vazgeçildi', ''],
   BEKLIYOR_SURUCU: ['Makine sahibinin ödemesi bekleniyor', 'bekle'], YOLA_CIKTI: ['Yola çıktı', 'iyi'], MOLA_VERDI: ['Molada', 'bekle'], TESLIM_EDILDI: ['Bitti, onay bekliyor', 'bekle'], TAMAMLANDI: ['Tamamlandı', 'iyi'], BASARILI: ['Başarılı', 'iyi'],
 };
 export const durum = (k, is) => { const [a, s] = is && k === 'AKTIF' ? ['Numaralar açık', 'iyi'] : DURUM[k] || [k || 'Bilinmiyor', '']; return el('span', { class: 'durum ' + s }, a); };
@@ -78,9 +78,10 @@ export function ilanResmi(i) {
 }
 export const ilanTutari = i => i.fiyat ? el('span', { class: 'tutar' }, para(i.fiyat), ' ', el('small', {}, '/ ' + (BIRIM[i.fiyat_birimi] || 'iş'))) : el('span', { class: 'tutar' }, i.durum && i.durum !== 'AKTIF' ? 'İlan kapandı' : i.ilan_tipi === 'TEKLIF' ? 'Fiyat sor' : 'Teklif bekliyor');
 export const ilanOzellik = i => el('p', { class: 'ozellik' }, el('span', {}, i.konum_dan || i.konum || 'Konum belirtilmedi'), el('span', {}, ARAC[i.arac_tipi] || 'Diğer'), i.miktar ? el('span', {}, el('b', {}, `${sayi(i.miktar)} ${BIRIM[i.birim] || ''}`)) : null, i.baslama_tarihi ? el('span', {}, tarih(i.baslama_tarihi)) : null);
+export const gelenSayisi = i => { const s = i.ilan_tipi === 'TEKLIF' ? 'talep' : 'teklif'; return i.teklif_sayisi ? `${i.teklif_sayisi} ${s}` : `Henüz ${s} yok`; };
 export const ilanSatiri = i => el('a', { class: 'ilan', href: 'ilan-detay.html?id=' + encodeURIComponent(i.id) }, ilanResmi(i),
   el('div', { class: 'orta' }, el('h3', {}, i.baslik || 'Başlıksız ilan'), ilanOzellik(i)),
-  el('div', { class: 'sag' }, ilanTutari(i), el('span', {}, i.teklif_sayisi ? `${i.teklif_sayisi} teklif` : 'Henüz teklif yok')));
+  el('div', { class: 'sag' }, ilanTutari(i), el('span', {}, gelenSayisi(i))));
 
 // ── Bildirim ve pencere ──
 export function tost(m, kotu) { let k = $('.tostlar'); if (!k) document.body.append(k = el('div', { class: 'tostlar', role: 'status' })); const t = el('div', { class: 'tost' + (kotu ? ' kotu' : '') }, sade(m)); k.append(t); setTimeout(() => t.remove(), kotu ? 6000 : 4200); }

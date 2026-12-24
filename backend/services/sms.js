@@ -149,7 +149,7 @@ async function sendIletisimBilgileri(musteri, surucu, ilanBaslik) {
   // Müşteriye sürücünün numarasını gönder
   const musteriMesaj = `✅ ANLAŞMA TAMAM - hafriyatcim.com\n` +
     `"${ilanBaslik}"\n` +
-    `Tırcınız: ${surucu.ad}\n` +
+    `Makine sahibi: ${surucu.ad}\n` +
     `📞 Telefon: ${surucu.telefon}\n` +
     `İyi çalışmalar! hafriyatcim.com`;
 

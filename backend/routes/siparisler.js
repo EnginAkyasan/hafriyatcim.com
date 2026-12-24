@@ -353,8 +353,8 @@ router.put('/:id/durum', authMiddleware, async (req, res) => {
       // Ödeme durumunu siparişe işle
       await db.update('siparisler', { id: siparis.id }, { $set: { odeme_durumu: 'BEKLIYOR' } });
 
-      // İlanı kapat
-      if (ilan) {
+      // İlanı kapat (kiralık makine ilanı yayında kalır, makine yeniden kiralanabilir)
+      if (ilan && !siparis.kiralama) {
         await db.update(
           'ilanlar',
           { id: siparis.ilan_id },
