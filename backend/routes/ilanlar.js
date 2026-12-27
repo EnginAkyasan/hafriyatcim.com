@@ -3,8 +3,14 @@ const { v4: uuidv4 } = require('uuid');
 const db = require('../db/database');
 const { authMiddleware } = require('../middleware/auth');
 const sms = require('../services/sms');
+const { iletisimVar, ILAN_ILETISIM_HATASI } = require('../services/iletisimFiltresi');
 
 const router = express.Router();
+
+/** İlanda herkese görünen serbest metinler; numara buradan paylaşılırsa eşleşme ücreti atlanır. */
+const ILAN_METINLERI = ['baslik', 'aciklama', 'konum', 'konum_dan', 'konum_a', 'il', 'ilce', 'marka', 'model'];
+const ilandaIletisimVar = (veri) => iletisimVar(...ILAN_METINLERI.map((k) => veri[k]));
+
 
 // GET /api/ilanlar - Herkese açık ilan listesi
 router.get('/', async (req, res) => {
@@ -173,6 +179,9 @@ router.post('/', authMiddleware, async (req, res) => {
       hafriyat:'Hafriyat', beton:'Hazır Beton', asfalt:'Asfalt', kaya:'Kaya/Taş', diger:'Diğer',
     };
 
+    if (ilandaIletisimVar(req.body)) {
+      return res.status(400).json({ kod: 'ILETISIM', hata: ILAN_ILETISIM_HATASI });
+    }
     if (ilan_tipi === 'TEKLIF' && req.user.rol !== 'SURUCU') {
       return res.status(403).json({ hata: 'Kiralık makine ilanını yalnızca makine sahibi hesapları verebilir.' });
     }
@@ -241,6 +250,10 @@ router.put('/:id', authMiddleware, async (req, res) => {
     const allowed = ['yuk_turu','miktar','birim','fiyat','konum_dan','konum_a','aciklama','baslama_tarihi','durum'];
     const guncelleme = {};
     allowed.forEach(f => { if (req.body[f] !== undefined) guncelleme[f] = req.body[f]; });
+
+    if (ilandaIletisimVar(guncelleme)) {
+      return res.status(400).json({ kod: 'ILETISIM', hata: ILAN_ILETISIM_HATASI });
+    }
 
     await db.update('ilanlar', { id: req.params.id }, { $set: guncelleme });
     const guncellenmis = await db.findOne('ilanlar', { id: req.params.id });

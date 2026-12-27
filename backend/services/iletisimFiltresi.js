@@ -1,5 +1,5 @@
 /**
- * Serbest metinde telefon ya da e-posta arar. Talep ve teklif notlarında kullanılır:
+ * Serbest metinde telefon ya da e-posta arar. İlanlarda, talep ve teklif notlarında kullanılır:
  * iletişim bilgisi, iki taraf da platform ücretini ödeyince açılır.
  *
  * Ölçü, fiyat aralığı ve tarih gibi sayılara takılmamak için rakam saymaz, numara biçimlerine bakar.
@@ -28,6 +28,8 @@ function iletisimVar(...metinler) {
   });
 }
 
-const ILETISIM_HATASI = 'Notuna telefon numarası ya da e-posta yazma. İki taraf da platform ücretini ödeyince numaralar açılır.';
+const hata = (nereye) => `${nereye} telefon numarası ya da e-posta yazma. İki taraf da platform ücretini ödeyince numaralar açılır.`;
+const ILETISIM_HATASI = hata('Notuna');
+const ILAN_ILETISIM_HATASI = hata('İlana');
 
-module.exports = { iletisimVar, ILETISIM_HATASI };
+module.exports = { iletisimVar, ILETISIM_HATASI, ILAN_ILETISIM_HATASI };
