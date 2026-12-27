@@ -4,6 +4,7 @@ const db = require('../db/database');
 const { authMiddleware } = require('../middleware/auth');
 const sms = require('../services/sms');
 const { TUR: KIRALAMA } = require('../services/kiralama'); // kiralama talepleri aynı koleksiyonda, bkz. talepler.js
+const { iletisimVar, ILETISIM_HATASI } = require('../services/iletisimFiltresi');
 
 const router = express.Router();
 
@@ -126,6 +127,7 @@ router.post('/', authMiddleware, async (req, res) => {
     if (!ilan_id || !fiyat) {
       return res.status(400).json({ hata: 'İlan ID ve fiyat zorunludur.' });
     }
+    if (iletisimVar(mesaj, arac_bilgisi)) return res.status(400).json({ kod: 'ILETISIM', hata: ILETISIM_HATASI });
 
     const ilan = await db.findOne('ilanlar', { id: ilan_id });
     if (!ilan) return res.status(404).json({ hata: 'İlan bulunamadı.' });

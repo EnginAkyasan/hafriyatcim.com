@@ -17,6 +17,7 @@ const db = require('../db/database');
 const { authMiddleware } = require('../middleware/auth');
 const sms = require('../services/sms');
 const { TUR, SURE_BIRIMLERI, bugun, gecerliTarih, bitisTarihi, cakisir } = require('../services/kiralama');
+const { iletisimVar, ILETISIM_HATASI } = require('../services/iletisimFiltresi');
 
 const router = express.Router();
 const ODEME_BEKLEME_MS = 30 * 60 * 1000; // iyzico ödeme sayfası açıkken talep geri çekilmesin
@@ -108,6 +109,7 @@ router.post('/', authMiddleware, sarmala('Talep gönderme', async (req, res) => 
     return res.status(400).json({ hata: 'Süreyi 1 ile 365 arasında tam sayı olarak yaz.' });
   }
   if (!metin(il, 40)) return res.status(400).json({ hata: 'İşin hangi ilde olduğunu seç.' });
+  if (iletisimVar(mesaj, il, ilce)) return res.status(400).json({ kod: 'ILETISIM', hata: ILETISIM_HATASI });
 
   const ilan = await db.findOne('ilanlar', { id: String(ilan_id || '') });
   if (!ilan || ilan.ilan_tipi !== 'TEKLIF') return res.status(404).json({ hata: 'Kiralık makine ilanı bulunamadı.' });
