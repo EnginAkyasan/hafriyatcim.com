@@ -635,7 +635,7 @@ Bu eksikler olmadan platform canlıya çıkmamalı. Kullanıcı kaybı, fraud, y
 
 ## 8. Monetizasyon Alternatifleri
 
-**Mevcut model:** Her eşleşmede her taraftan 252 TL (200 TL + %26 KDV).
+**Mevcut model:** Her eşleşmede her taraftan 252 TL (210 TL + %20 KDV).
 
 ---
 

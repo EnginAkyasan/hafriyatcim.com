@@ -17,10 +17,9 @@ const IYZICO_API_KEY    = process.env.IYZICO_API_KEY    || '';
 const IYZICO_SECRET_KEY = process.env.IYZICO_SECRET_KEY || '';
 const IYZICO_BASE_URL   = process.env.IYZICO_BASE_URL   || 'https://sandbox-api.iyzipay.com';
 
-// Platform ücreti: ortam değişkeniyle ayarlanabilir, varsayılan 200 ₺ net + %26 KDV = 252 ₺.
-// NOT: Türkiye'de genel KDV oranı %20'dir; %26 projenin mevcut ticari varsayımıdır.
-const FEE_NET  = parseFloat(process.env.PLATFORM_FEE_NET || '200');
-const KDV_RATE = parseFloat(process.env.PLATFORM_KDV_ORANI || '26');
+// Platform ücreti: ortam değişkeniyle ayarlanabilir, varsayılan 210 ₺ net + %20 KDV = 252 ₺.
+const FEE_NET  = parseFloat(process.env.PLATFORM_FEE_NET || '210');
+const KDV_RATE = parseFloat(process.env.PLATFORM_KDV_ORANI || '20');
 const FEE_KDV  = Math.round(FEE_NET * KDV_RATE) / 100;
 
 const PLATFORM_FEE = {

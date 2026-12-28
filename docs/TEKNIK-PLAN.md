@@ -59,7 +59,7 @@ Her karar: **ne**, **neden**, **neyi reddettik**.
 
 ### K3. Ödeme: iyzico hosted checkout, kart bilgisi asla bizde değil.
 - Bugün yapıldı. Kalan: sandbox'ta gerçek uçtan uca test, callback'in `FRONTEND_URL` ile doğru dönmesi, iade endpoint'i.
-- Ücret ve KDV ortam değişkeni. **İş kararı bekleyen:** %26 → %20 (toplam 252 → 240 ₺) düzeltilecek mi?
+- Ücret ve KDV ortam değişkeni. **Karar (28 Aralık 2026):** toplam 252 ₺ kalıyor, dökümü 210 ₺ + %20 KDV.
 
 ### K4. Frontend: Vanilla kalır, ama tek ortak çekirdek.
 - `public/js/core.js`: API istemcisi, auth durumu, `esc()` kaçış fonksiyonu, toast, tarih/para formatı. Her sayfa bunu yükler; sayfa içi kopya kod silinir.
@@ -187,7 +187,7 @@ Sıralama yok; metrik tetikler.
 
 | # | Karar | Seçenekler | Önerim |
 |---|---|---|---|
-| 1 | KDV oranı | %26 (mevcut) / %20 (yasal) | %20, toplam 240 ₺ |
+| 1 | KDV oranı | %26 (mevcut) / %20 (yasal) | Karar verildi: %20, toplam 252 ₺ (net 210 ₺) |
 | 2 | İade kuralı | iade yok / sürücü ödemeden önce iade | sürücü ödemeden önce iade |
 | 3 | Google girişi | kalsın / kaldır | kalsın, yalnızca MUSTERI için |
 | 4 | Mesajlaşma | şimdi / askıya al | askıya al |
