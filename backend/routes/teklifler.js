@@ -5,6 +5,7 @@ const { authMiddleware } = require('../middleware/auth');
 const sms = require('../services/sms');
 const { TUR: KIRALAMA } = require('../services/kiralama'); // kiralama talepleri aynı koleksiyonda, bkz. talepler.js
 const { iletisimVar, ILETISIM_HATASI } = require('../services/iletisimFiltresi');
+const { PLATFORM_FEE } = require('../services/iyzico');
 
 const router = express.Router();
 
@@ -122,7 +123,7 @@ router.post('/', authMiddleware, async (req, res) => {
       return res.status(403).json({ hata: 'Yalnızca sürücüler teklif verebilir.' });
     }
 
-    const { ilan_id, fiyat, mesaj, arac_bilgisi, sefer_bedeli, komisyon } = req.body;
+    const { ilan_id, fiyat, mesaj, arac_bilgisi, sefer_bedeli } = req.body;
 
     if (!ilan_id || !fiyat) {
       return res.status(400).json({ hata: 'İlan ID ve fiyat zorunludur.' });
@@ -137,10 +138,6 @@ router.post('/', authMiddleware, async (req, res) => {
     const mevcutTeklif = await db.findOne('teklifler', { ilan_id, surucu_id: req.user.id });
     if (mevcutTeklif) return res.status(409).json({ hata: 'Bu ilana zaten bir teklif verdiniz.' });
 
-    const hesaplananKomisyon = sefer_bedeli
-      ? Math.max(252, Math.round(parseFloat(sefer_bedeli) * 0.01))
-      : 252;
-
     const yeniTeklif = await db.insert('teklifler', {
       id: uuidv4(),
       ilan_id,
@@ -149,7 +146,7 @@ router.post('/', authMiddleware, async (req, res) => {
       mesaj: mesaj || null,
       arac_bilgisi: arac_bilgisi || null,
       sefer_bedeli: sefer_bedeli ? parseFloat(sefer_bedeli) : null,
-      komisyon: hesaplananKomisyon,
+      komisyon: PLATFORM_FEE.total, // sabit: işin tutarına göre değişmez
       durum: 'BEKLIYOR',
     });
 
