@@ -148,13 +148,45 @@ async function verify3DPayment(token) {
   }
 }
 
+// ─── İade ────────────────────────────────────────────────────────────────────
+const ISTEK_SURESI = 60 * 1000;
+const gun = (t) => new Date(t).toLocaleDateString('sv-SE', { timeZone: 'Europe/Istanbul' });
+
+/**
+ * Ödemenin tamamını geri verir. iyzico aynı gün "iptal", sonraki günlerde "iade" ister.
+ * Hata fırlatmaz. Yanıt gelmezse sonuç belirsizdir ama basarili: false döner; tekrar çağırmak ikinci kez para göndermez.
+ */
+async function refundPayment({ odemeId, tutar, odemeTarihi, conversationId }) {
+  // Deneme ödemesinde para çekilmedi, iyzico'ya sorulacak bir şey yok
+  if (String(odemeId).startsWith('SANDBOX_')) return { basarili: true, yontem: 'DENEME' };
+  const yontem = gun(odemeTarihi) === gun(Date.now()) ? 'IPTAL' : 'IADE';
+  let sayac;
+  try {
+    const c = getClient();
+    const ortak = { locale: Iyzipay.LOCALE.TR, conversationId, paymentId: String(odemeId), ip: '127.0.0.1' };
+    const istek = yontem === 'IPTAL'
+      ? call(c.cancel.create.bind(c.cancel), ortak)
+      : call(c.refundV2.create.bind(c.refundV2), { ...ortak, price: Number(tutar).toFixed(2), currency: Iyzipay.CURRENCY.TRY });
+    const result = await Promise.race([
+      istek,
+      new Promise((_, reject) => { sayac = setTimeout(() => reject(new Error('iyzico yanıt vermedi')), ISTEK_SURESI); }),
+    ]);
+    if (result?.status === 'success') return { basarili: true, yontem };
+    return { basarili: false, hata: [result?.errorCode, result?.errorMessage].filter(Boolean).join(' ') || 'iyzico iadeyi kabul etmedi' };
+  } catch (err) {
+    return { basarili: false, hata: err.message };
+  } finally {
+    clearTimeout(sayac);
+  }
+}
+
 // ─── Sandbox Simülasyonu (yalnızca NODE_ENV !== production) ─────────────────
 function simulatePayment(conversationId) {
   console.log(`💳 [ÖDEME SANDBOX] ${conversationId} → ${PLATFORM_FEE.total} ₺ BAŞARILI (simüle)`);
   return {
     basarili: true,
     conversationId,
-    odemeId: 'SANDBOX_' + Date.now(),
+    odemeId: 'SANDBOX_' + conversationId,
     tutar: PLATFORM_FEE.total,
     sandbox: true,
   };
@@ -163,6 +195,7 @@ function simulatePayment(conversationId) {
 module.exports = {
   initiate3DPayment,
   verify3DPayment,
+  refundPayment,
   simulatePayment,
   isConfigured,
   PLATFORM_FEE,

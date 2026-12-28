@@ -17,8 +17,9 @@
 <main><section class="bant tamekran"><div class="ic"><h1>Ödeme tamamlanamadı</h1><p id="neden">Kartından para çekilmediyse panelinden yeniden deneyebilirsin.</p><p>Para çekildiği halde bu sayfayı gördüysen <a href="iletisim.html">bize yaz</a>, birlikte bakalım.</p><div class="dugmeler" style="margin-top:26px"><a class="dugme turuncu genis" href="dashboard.html">Panelden yeniden dene</a></div></div></section></main>
 <script type="module">
 import { $, cerceve } from './js/cekirdek.js';
-cerceve(); const u = new URLSearchParams(location.search), K = { TOKEN_EKSIK: 'Ödeme sağlayıcısından onay gelmedi.', KAYIT_BULUNAMADI: 'Bu ödemenin kaydını bulamadık.', SUNUCU_HATASI: 'Ödeme sonucu işlenirken bir hata oluştu.' };
+cerceve(); const u = new URLSearchParams(location.search), K = { TOKEN_EKSIK: 'Ödeme sağlayıcısından onay gelmedi.', KAYIT_BULUNAMADI: 'Bu ödemenin kaydını bulamadık.', SUNUCU_HATASI: 'Ödeme sonucu işlenirken bir hata oluştu.', IADE: 'Bu iş ödemeye kapanmıştı. Ödemenin tamamı kartına iade ediliyor, yeniden ödeme yapma.' };
 const m = K[u.get('kod')] || (u.get('mesaj') || '').slice(0, 200); if (m) $('#neden').textContent = m;
+if (u.get('kod') === 'IADE') { $('h1').textContent = 'Ödemen iade ediliyor'; $('.dugmeler a').textContent = 'Panelime dön'; }
 </script>
 </body>
 </html>

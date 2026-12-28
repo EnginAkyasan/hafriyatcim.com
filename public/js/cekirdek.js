@@ -56,7 +56,7 @@ export const ARAC = { kepce: 'Ekskavatör', beko: 'Beko loder', damperli: 'Dampe
 export const YUK = { toprak: 'Toprak', kum: 'Kum', cakil: 'Çakıl', moloz: 'Moloz', hafriyat: 'Hafriyat', beton: 'Hazır beton', asfalt: 'Asfalt', kaya: 'Kaya, taş', diger: 'Diğer' };
 export const BIRIM = { saat: 'saat', gun: 'gün', hafta: 'hafta', ay: 'ay', sefer: 'sefer', ton: 'ton', m3: 'm³', adet: 'adet' };
 export const DURUM = {
-  AKTIF: ['Yayında', 'iyi'], KAPALI: ['Kapandı', ''], IPTAL: ['İptal', 'kotu'], BEKLIYOR: ['Yanıt bekliyor', 'bekle'], KABUL: ['Kabul edildi', 'iyi'], RED: ['Reddedildi', 'kotu'], ONAY: ['Kabul edildi, ödemen bekleniyor', 'bekle'], ONAY_GELEN: ['İş sahibinin ödemesi bekleniyor', 'bekle'], VAZGECTI: ['Vazgeçildi', ''],
+  AKTIF: ['Yayında', 'iyi'], KAPALI: ['Kapandı', ''], IPTAL: ['İptal', 'kotu'], BEKLIYOR: ['Yanıt bekliyor', 'bekle'], KABUL: ['Kabul edildi', 'iyi'], RED: ['Reddedildi', 'kotu'], ONAY: ['Kabul edildi, ödemen bekleniyor', 'bekle'], ONAY_GELEN: ['İş sahibinin ödemesi bekleniyor', 'bekle'], VAZGECTI: ['Vazgeçildi', ''], SURESI_DOLDU: ['Ödeme süresi doldu', ''], ISLENIYOR: ['İşleniyor', 'bekle'], ELLE: ['Elle bakılmalı', 'kotu'],
   BEKLIYOR_SURUCU: ['Makine sahibinin ödemesi bekleniyor', 'bekle'], YOLA_CIKTI: ['Yola çıktı', 'iyi'], MOLA_VERDI: ['Molada', 'bekle'], TESLIM_EDILDI: ['Bitti, onay bekliyor', 'bekle'], TAMAMLANDI: ['Tamamlandı', 'iyi'], BASARILI: ['Başarılı', 'iyi'],
 };
 export const durum = (k, is) => { const [a, s] = is && k === 'AKTIF' ? ['Numaralar açık', 'iyi'] : DURUM[k] || [k || 'Bilinmiyor', '']; return el('span', { class: 'durum ' + s }, a); };

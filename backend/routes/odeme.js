@@ -6,6 +6,7 @@
  * 2. 3D Secure tamamlanır → POST /api/odeme/callback → sipariş oluşur, tırcıya SMS
  * 3. Tırcı → POST /api/odeme/surucu/:siparisId → iyzico formu açılır  
  * 4. 3D Secure tamamlanır → POST /api/odeme/callback → iletişim bilgileri paylaşılır
+ * Tırcı 48 saatte ödemezse müşterinin ücreti tamamen iade edilir (bkz. services/iade.js)
  */
 
 const express = require('express');
@@ -14,9 +15,12 @@ const db = require('../db/database');
 const { authMiddleware } = require('../middleware/auth');
 const { initiate3DPayment, verify3DPayment, simulatePayment, isConfigured, PLATFORM_FEE } = require('../services/iyzico');
 const sms = require('../services/sms');
+const iade = require('../services/iade');
 const { TUR: KIRALAMA, bugun } = require('../services/kiralama');
 
 const router = express.Router();
+const KAPANMIS = 'Bu iş ödemeye kapanmış. Ödemenin tamamı kartına iade ediliyor.';
+const IADE_SAYFASI = '/odeme-hata.html?kod=IADE';
 
 // ─── GET /api/odeme/bilgi — Ödeme tutarı bilgisi (public) ────────────────────
 router.get('/bilgi', (req, res) => {
@@ -25,6 +29,7 @@ router.get('/bilgi', (req, res) => {
     kdv: PLATFORM_FEE.kdv,
     kdv_orani: PLATFORM_FEE.kdv_orani,
     toplam: PLATFORM_FEE.total,
+    bekleme_saati: iade.ODEME_BEKLEME_SAATI,
     aciklama: 'Eşleşme başına her taraftan alınan platform ücreti',
   });
 });
@@ -70,7 +75,7 @@ router.post('/musteri/:teklifId', authMiddleware, async (req, res) => {
       const sim = simulatePayment(conversationId);
 
       // Sipariş oluştur veya güncelle
-      await _musteriOdemeBasarili(conversationId, req.user.id, teklif, ilan, sim.odemeId, req.app.get('io'));
+      if (!await _musteriOdemeBasarili(conversationId, req.user.id, teklif, ilan, sim, req.app.get('io'))) return res.status(409).json({ hata: KAPANMIS });
 
       return res.json({
         sandbox: true,
@@ -139,10 +144,13 @@ router.post('/surucu/:siparisId', authMiddleware, async (req, res) => {
     if (!siparis) return res.status(404).json({ hata: 'Sipariş bulunamadı.' });
     if (siparis.surucu_id !== req.user.id) return res.status(403).json({ hata: 'Bu siparişe erişim yetkiniz yok.' });
     if (siparis.musteri_odeme_durumu !== 'ODENDI') {
-      return res.status(400).json({ hata: 'Müşteri henüz ödeme yapmadı. Lütfen bekleyin.' });
+      return res.status(400).json({ hata: siparis.durum === 'IPTAL' ? 'Ödeme süresi dolduğu için bu iş kapandı.' : 'Müşteri henüz ödeme yapmadı. Lütfen bekleyin.' });
     }
     if (siparis.surucu_odeme_durumu === 'ODENDI') {
       return res.status(409).json({ hata: 'Bu sipariş için ödemeniz zaten alınmış.' });
+    }
+    if (iade.suresiDoldu(siparis)) {
+      return res.status(400).json({ hata: 'Ödeme süresi dolduğu için bu iş kapandı.' });
     }
 
     const ilan = await db.findOne('ilanlar', { id: siparis.ilan_id });
@@ -152,7 +160,7 @@ router.post('/surucu/:siparisId', authMiddleware, async (req, res) => {
     // Sandbox
     if (process.env.NODE_ENV !== 'production') {
       const sim = simulatePayment(conversationId);
-      await _suruciOdemeBasarili(conversationId, req.user.id, siparis, ilan, sim.odemeId, req.app.get('io'));
+      if (!await _suruciOdemeBasarili(conversationId, req.user.id, siparis, ilan, sim, req.app.get('io'))) return res.status(409).json({ hata: KAPANMIS });
 
       return res.json({
         sandbox: true,
@@ -229,7 +237,7 @@ router.post('/callback', async (req, res) => {
     }
     if (bekleyen.durum === 'TAMAMLANDI') {
       // Callback tekrar geldi; iş akışı zaten çalıştı
-      return res.redirect('/odeme-basarili.html');
+      return res.redirect(bekleyen.iade ? IADE_SAYFASI : '/odeme-basarili.html');
     }
     // Önce kaydı kilitle (idempotency), sonra iş akışını çalıştır
     const kilit = await db.update('odeme_bekleyenler',
@@ -240,21 +248,22 @@ router.post('/callback', async (req, res) => {
     }
 
     const io = req.app.get('io');
+    let gecerli = true;
 
     if (bekleyen.tip === 'MUSTERI') {
       const teklif = await db.findOne('teklifler', { id: bekleyen.teklif_id });
       const ilan   = await db.findOne('ilanlar',   { id: bekleyen.ilan_id });
-      await _musteriOdemeBasarili(sonuc.conversationId, bekleyen.kullanici_id, teklif, ilan, sonuc.odemeId, io);
+      gecerli = await _musteriOdemeBasarili(sonuc.conversationId, bekleyen.kullanici_id, teklif, ilan, sonuc, io);
     } else if (bekleyen.tip === 'SURUCU') {
       const siparis = await db.findOne('siparisler', { id: bekleyen.siparis_id });
       const ilan    = await db.findOne('ilanlar',    { id: siparis?.ilan_id });
-      await _suruciOdemeBasarili(sonuc.conversationId, bekleyen.kullanici_id, siparis, ilan, sonuc.odemeId, io);
+      gecerli = await _suruciOdemeBasarili(sonuc.conversationId, bekleyen.kullanici_id, siparis, ilan, sonuc, io);
     }
 
     // Bekleyen ödeme kaydını temizle
-    await db.update('odeme_bekleyenler', { conversation_id: sonuc.conversationId }, { $set: { durum: 'TAMAMLANDI' } });
+    await db.update('odeme_bekleyenler', { conversation_id: sonuc.conversationId }, { $set: { durum: 'TAMAMLANDI', iade: !gecerli } });
 
-    res.redirect('/odeme-basarili.html');
+    res.redirect(gecerli ? '/odeme-basarili.html' : IADE_SAYFASI);
 
   } catch (err) {
     console.error('❌ Callback hatası:', err);
@@ -285,76 +294,71 @@ router.get('/durum/:siparisId', authMiddleware, async (req, res) => {
 });
 
 // ─── ÖZEL: Müşteri ödeme başarılı iş akışı ───────────────────────────────────
-async function _musteriOdemeBasarili(conversationId, musteriId, teklif, ilan, odemeId, io) {
+// İş bu arada kapandıysa ödemeyi iade eder ve null döner.
+async function _musteriOdemeBasarili(conversationId, musteriId, teklif, ilan, { odemeId, tutar }, io) {
   try {
-    const kiralama = teklif.tur === KIRALAMA;
+    const kiralama = teklif?.tur === KIRALAMA;
 
-    // 1. Teklife KABUL ver (ilan sahibi ödedi = işi vermek istiyor)
-    await db.update('teklifler', { id: teklif.id }, { $set: { durum: 'KABUL' } });
+    // 1. Teklife KABUL ver (ilan sahibi ödedi = işi vermek istiyor). Durum koşulu, çift ödemeden yalnızca birini geçirir
+    const kabul = teklif && await db.update('teklifler', { id: teklif.id, durum: kiralama ? 'ONAY' : 'BEKLIYOR' }, { $set: { durum: 'KABUL' } });
+    if (!kabul) {
+      await iade.gecersizOdemeyiIadeEt({ odemeId, tutar, kullaniciId: musteriId, ilanBaslik: ilan?.baslik }, io);
+      return null;
+    }
 
     // Kiralık makine başka tarihlerde yeniden kiralanabilir: diğer talepler ve ilan açık kalır
     if (!kiralama) {
       // 2. Diğer teklifleri reddet
       await db.update('teklifler',
         { ilan_id: teklif.ilan_id, id: { $ne: teklif.id }, durum: 'BEKLIYOR' },
-        { $set: { durum: 'RED' } }, { multi: true }
+        { $set: { durum: 'RED', red_nedeni: 'BASKASI_SECILDI' } }, { multi: true }
       );
 
       // 3. İlanı kapat
       await db.update('ilanlar', { id: teklif.ilan_id }, { $set: { durum: 'KAPALI' } });
     }
 
-    // 4. Sipariş oluştur veya güncelle
-    const mevcutSiparis = await db.findOne('siparisler', { teklif_id: teklif.id });
-    let siparisId;
-
-    if (mevcutSiparis) {
-      await db.update('siparisler', { id: mevcutSiparis.id }, {
-        $set: {
-          musteri_odeme_durumu: 'ODENDI',
-          musteri_odeme_id: odemeId,
-          musteri_odeme_tarihi: new Date().toISOString(),
-        }
-      });
-      siparisId = mevcutSiparis.id;
-    } else {
-      const yeniSiparis = await db.insert('siparisler', {
-        id: uuidv4(),
-        ilan_id: teklif.ilan_id,
-        teklif_id: teklif.id,
-        musteri_id: musteriId,
-        surucu_id: teklif.surucu_id,
-        toplam_tutar: PLATFORM_FEE.total,
-        ...(kiralama ? {
-          kiralama: true,
-          baslangic_konum: teklif.is_yeri,
-          hedef_konum: null,
-          baslangic_tarihi: teklif.baslangic_tarihi,
-          bitis_tarihi: teklif.bitis_tarihi,
-          sure: teklif.sure,
-          sure_birimi: teklif.sure_birimi,
-        } : {
-          baslangic_konum: ilan?.konum_dan,
-          hedef_konum: ilan?.konum_a,
-        }),
-        durum: 'BEKLIYOR_SURUCU',
-        musteri_odeme_durumu: 'ODENDI',
-        surucu_odeme_durumu: 'BEKLIYOR',
-        musteri_odeme_id: odemeId,
-        musteri_odeme_tarihi: new Date().toISOString(),
-        iletisim_acildi: false,
-        conversation_id: conversationId,
-      });
-      siparisId = yeniSiparis.id;
-    }
+    // 4. Sipariş oluştur
+    const odemeTarihi = new Date().toISOString();
+    const { id: siparisId } = await db.insert('siparisler', {
+      id: uuidv4(),
+      ilan_id: teklif.ilan_id,
+      teklif_id: teklif.id,
+      musteri_id: musteriId,
+      surucu_id: teklif.surucu_id,
+      toplam_tutar: PLATFORM_FEE.total,
+      ...(kiralama ? {
+        kiralama: true,
+        baslangic_konum: teklif.is_yeri,
+        hedef_konum: null,
+        baslangic_tarihi: teklif.baslangic_tarihi,
+        bitis_tarihi: teklif.bitis_tarihi,
+        sure: teklif.sure,
+        sure_birimi: teklif.sure_birimi,
+      } : {
+        baslangic_konum: ilan?.konum_dan,
+        hedef_konum: ilan?.konum_a,
+      }),
+      durum: 'BEKLIYOR_SURUCU',
+      musteri_odeme_durumu: 'ODENDI',
+      surucu_odeme_durumu: 'BEKLIYOR',
+      musteri_odeme_id: odemeId,
+      musteri_odeme_tutari: tutar,
+      musteri_odeme_tarihi: odemeTarihi,
+      son_odeme_tarihi: iade.sonOdemeTarihi(odemeTarihi, kiralama && teklif.baslangic_tarihi),
+      iletisim_acildi: false,
+      conversation_id: conversationId,
+    });
 
     // 5. Bildirim oluştur
+    const sonOdeme = new Date(iade.sonOdemeTarihi(odemeTarihi, kiralama && teklif.baslangic_tarihi))
+      .toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
     await db.insert('bildirimler', {
       id: uuidv4(),
       user_id: teklif.surucu_id,
       turu: 'ISI_AL_DAVETI',
       baslik: kiralama ? 'İş sahibi ödedi, sıra sende' : '🎉 Size İş Teklifi Var!',
-      icerik: kiralama ? `"${ilan?.baslik || 'Makine'}" için kabul ettiğin talebin ücreti ödendi. İşi al, numaralarınız açılsın.` : `"${ilan?.baslik || 'Hafriyat İlanı'}" ilanı için işi almak ister misiniz? Dashboard'dan "İşi Al" butonuna tıklayın. (252₺)`,
+      icerik: kiralama ? `"${ilan?.baslik || 'Makine'}" için kabul ettiğin talebin ücreti ödendi. İşi al, numaralarınız açılsın. Son ödeme: ${sonOdeme}.` : `"${ilan?.baslik || 'Hafriyat İlanı'}" ilanı için işi almak ister misiniz? Dashboard'dan "İşi Al" butonuna tıklayın. Son ödeme: ${sonOdeme}.`,
       okundu: false,
       ilgili_id: siparisId,
     });
@@ -365,9 +369,9 @@ async function _musteriOdemeBasarili(conversationId, musteriId, teklif, ilan, od
 
     if (surucu?.telefon) {
       if (kiralama) {
-        await sms.sendSMS(surucu.telefon, `"${ilan?.baslik || 'Makine'}" için kabul ettiğin talebin ücreti ödendi. Giriş yapıp işi al, numaralarınız açılsın.\nhafriyatcim.com`);
+        await sms.sendSMS(surucu.telefon, `"${ilan?.baslik || 'Makine'}" için kabul ettiğin talebin ücreti ödendi. Giriş yapıp işi al, numaralarınız açılsın. Son ödeme: ${sonOdeme}\nhafriyatcim.com`);
       } else {
-        await sms.sendIsiAlDavet(surucu.telefon, musteri, ilan?.baslik || 'Hafriyat İlanı');
+        await sms.sendIsiAlDavet(surucu.telefon, musteri, ilan?.baslik || 'Hafriyat İlanı', sonOdeme);
       }
     }
 
@@ -390,18 +394,24 @@ async function _musteriOdemeBasarili(conversationId, musteriId, teklif, ilan, od
 }
 
 // ─── ÖZEL: Sürücü ödeme başarılı iş akışı ────────────────────────────────────
-async function _suruciOdemeBasarili(conversationId, suruciId, siparis, ilan, odemeId, io) {
+// İş bu arada kapandıysa ya da zaten ödendiyse ödemeyi iade eder ve false döner.
+async function _suruciOdemeBasarili(conversationId, suruciId, siparis, ilan, { odemeId, tutar }, io) {
   try {
-    // 1. Siparişi güncelle
-    await db.update('siparisler', { id: siparis.id }, {
+    // 1. Siparişi güncelle (koşul: süre dolup kapanmadıysa ve ilk ödemeyse)
+    const n = siparis && await db.update('siparisler', { id: siparis.id, musteri_odeme_durumu: 'ODENDI', surucu_odeme_durumu: 'BEKLIYOR' }, {
       $set: {
         surucu_odeme_durumu: 'ODENDI',
         surucu_odeme_id: odemeId,
+        surucu_odeme_tutari: tutar,
         surucu_odeme_tarihi: new Date().toISOString(),
         durum: 'AKTIF',
         iletisim_acildi: true,
       }
     });
+    if (!n) {
+      await iade.gecersizOdemeyiIadeEt({ odemeId, tutar, kullaniciId: suruciId, siparisId: siparis?.id, ilanBaslik: ilan?.baslik }, io);
+      return false;
+    }
 
     // 2. Her iki tarafın bilgilerini çek
     const musteri = await db.findOne('users', { id: siparis.musteri_id });
@@ -443,6 +453,7 @@ async function _suruciOdemeBasarili(conversationId, suruciId, siparis, ilan, ode
     }
 
     console.log(`✅ Sürücü ödemesi tamamlandı. İletişim açıldı. Sipariş: ${siparis.id}`);
+    return true;
 
   } catch (err) {
     console.error('❌ Sürücü ödeme iş akışı hatası:', err);

@@ -3,6 +3,7 @@ const { v4: uuidv4 } = require('uuid');
 const db = require('../db/database');
 const { authMiddleware, adminMiddleware } = require('../middleware/auth');
 const { PLATFORM_FEE } = require('../services/iyzico');
+const { tur, tamamla } = require('../services/iade');
 
 const router = express.Router();
 
@@ -281,6 +282,53 @@ router.get('/odemeler', async (req, res) => {
     });
   } catch (err) {
     console.error('Admin ödemeler hatası:', err);
+    res.status(500).json({ hata: 'Sunucu hatası.' });
+  }
+});
+
+// GET /api/admin/iadeler - Platform ücreti iadeleri
+router.get('/iadeler', async (req, res) => {
+  try {
+    const sayfa = parseInt(req.query.page) || 1;
+    const limit = parseInt(req.query.limit) || 20;
+    const [iadeler, toplam] = await Promise.all([
+      db.find('iadeler', {}, { sort: { created_at: -1 }, skip: (sayfa - 1) * limit, limit }),
+      db.count('iadeler', {}),
+    ]);
+    res.json({
+      iadeler: await Promise.all(iadeler.map(async (i) => ({ ...i, kullanici_ad: (await db.findOne('users', { id: i.kullanici_id }))?.ad || null }))),
+      toplam,
+      sayfa,
+      toplam_sayfa: Math.ceil(toplam / limit),
+    });
+  } catch (err) {
+    console.error('Admin iadeler hatası:', err);
+    res.status(500).json({ hata: 'Sunucu hatası.' });
+  }
+});
+
+// PUT /api/admin/iadeler/:id/tekrar - Denemeleri tükenen iadeyi yeniden sıraya al
+router.put('/iadeler/:id/tekrar', async (req, res) => {
+  try {
+    const n = await db.update('iadeler', { id: req.params.id, durum: 'ELLE' }, { $set: { durum: 'BEKLIYOR', deneme: 0, siradaki: new Date().toISOString() } });
+    if (!n) return res.status(400).json({ hata: 'Bu iade yeniden denenemez.' });
+    tur(req.app.get('io'));
+    res.json({ mesaj: 'İade yeniden deneniyor.' });
+  } catch (err) {
+    console.error('Admin iade tekrar hatası:', err);
+    res.status(500).json({ hata: 'Sunucu hatası.' });
+  }
+});
+
+// PUT /api/admin/iadeler/:id/tamam - İade iyzico panelinden elle yapıldı
+router.put('/iadeler/:id/tamam', async (req, res) => {
+  try {
+    const kayit = await db.findOne('iadeler', { id: req.params.id, durum: 'ELLE' });
+    if (!kayit) return res.status(400).json({ hata: 'Bu iade elle tamamlanamaz.' });
+    await tamamla(kayit, 'ELLE', req.app.get('io'));
+    res.json({ mesaj: 'İade tamamlandı olarak işaretlendi.' });
+  } catch (err) {
+    console.error('Admin iade tamam hatası:', err);
     res.status(500).json({ hata: 'Sunucu hatası.' });
   }
 });

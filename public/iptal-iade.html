@@ -88,7 +88,12 @@
           <td>Ücret alınmadı, iade gerekmez</td>
         </tr>
         <tr>
-          <td>Eşleşme onaylandı, ödeme yapıldı, taşıma başlamadı</td>
+          <td>Müşteri ödedi, makine sahibi süresinde ödemedi (numaralar açılmadı)</td>
+          <td><span class="durum-yesil">✓ Kendiliğinden</span></td>
+          <td>Müşterinin ücretinin <strong>tamamı</strong> iade edilir</td>
+        </tr>
+        <tr>
+          <td>İki taraf da ödedi, numaralar açıldı, taşıma başlamadı</td>
           <td><span class="durum-yari">⚠ Kısmi</span></td>
           <td>Komisyonun <strong>%50'si</strong> iade edilir</td>
         </tr>
@@ -121,7 +126,23 @@
     Aşağıdaki özel durumlarda iade talepleri değerlendirilir:
   </p>
 
-  <h2>2.1. Tırcı Gelmezse</h2>
+  <h2 id="karsi-taraf-odemezse">2.1. Karşı Taraf Ödemezse</h2>
+  <p>
+    Platform ücretini önce müşteri öder. Makine sahibinin kendi ücretini ödemesi için
+    müşterinin ödemesinden itibaren <strong>48 saati</strong> vardır; makine kiralamada bu süre
+    en geç kiralamanın başlayacağı günün sonunda biter. Makine sahibi bu sürede ödemezse:
+  </p>
+  <ul>
+    <li>İş kapanır, telefon numaraları açılmaz.</li>
+    <li>Müşterinin ödediği ücretin <strong>tamamı (KDV dahil 252 ₺)</strong> kesinti yapılmadan aynı karta iade edilir. Başvuru yapmak gerekmez.</li>
+    <li>Müşterinin iş ilanı yeniden yayına girer ve diğer teklifler yeniden seçilebilir.</li>
+  </ul>
+  <p>
+    Kapanmış bir iş için yapılan ya da yanlışlıkla ikinci kez alınan ödeme de tamamen iade edilir.
+    İade, iş kapanınca başlatılır; tutarın karta yansıması bankaya göre 5–10 iş günü sürebilir.
+  </p>
+
+  <h2>2.2. Tırcı Gelmezse</h2>
   <p>
     Eşleşme onaylanmış ve ödeme tamamlanmış olmasına rağmen tır sahibi belirlenen
     saatte ve yerde görünmezse, müşterinin ödediği platform komisyonu
@@ -129,7 +150,7 @@
     Tır sahibinin komisyonu iade edilmez ve hesabı uyarı puanı alır.
   </p>
 
-  <h2>2.2. Yük Hasarı</h2>
+  <h2>2.3. Yük Hasarı</h2>
   <p>
     Taşıma sırasında oluşan yük hasarları hafriyatcim.com platformunun sorumluluğunda
     değildir. Sigorta yükümlülüğü tamamen taraflar arasındadır.
@@ -146,14 +167,14 @@
     </p>
   </div>
 
-  <h2>2.3. Teknik Hata Nedeniyle Çift Ödeme</h2>
+  <h2>2.4. Teknik Hata Nedeniyle Çift Ödeme</h2>
   <p>
     Platform veya iyzico altyapısında oluşan teknik bir hata sonucu aynı işlem için
     birden fazla ödeme alınmışsa, fazladan alınan tutar <strong>3 iş günü içinde</strong>
     tam olarak iade edilir. Bu tür durumları info@hafriyatcim.com adresine bildirmeniz yeterlidir.
   </p>
 
-  <h2>2.4. Sahte İlan Tespiti</h2>
+  <h2>2.5. Sahte İlan Tespiti</h2>
   <p>
     Platformun güvenlik birimleri veya kullanıcı şikayetleri üzerine bir ilanın sahte
     olduğu tespit edilirse:
@@ -248,8 +269,8 @@
       cayma hakkı kullanılamaz.
     </li>
     <li>
-      hafriyatcim.com'da eşleşme onaylandığı anda (tırcı ve müşteri karşılıklı teklifi kabul ettiğinde)
-      hizmet ifası başlamış sayılır. Bu nedenle eşleşme sonrasında yasal 14 günlük
+      hafriyatcim.com'da iki taraf da ücretini ödeyip telefon numaraları açıldığında
+      hizmet ifa edilmiş sayılır. Bu nedenle numaralar açıldıktan sonra yasal 14 günlük
       cayma hakkı uygulanmaz.
     </li>
     <li>
@@ -261,7 +282,7 @@
   <div class="info-box turuncu">
     <span class="info-box-icon">⚖️</span>
     <p>
-      Platform, isteğe bağlı olarak eşleşme sonrası kısmi iade imkanı sunmaktadır
+      Platform, isteğe bağlı olarak numaralar açıldıktan sonra kısmi iade imkanı sunmaktadır
       (taşıma başlamadan önce komisyonun %50'si). Bu uygulama yasal yükümlülüğün
       ötesinde, kullanıcı deneyimini iyileştirmek amacıyla sunulmaktadır.
     </p>
@@ -289,8 +310,9 @@
     <h2>Hızlı Özet</h2>
     <ul>
       <li><strong>İlan açma / teklif verme:</strong> Ücretsiz, herhangi bir iade süreci gerektirmez.</li>
-      <li><strong>Eşleşme öncesi iptal:</strong> Tam iade (ücret alınmamıştır).</li>
-      <li><strong>Eşleşme sonrası, taşıma başlamadan iptal:</strong> Komisyonun %50'si iade.</li>
+      <li><strong>Eşleşme öncesi iptal:</strong> Ücret alınmadığı için iade gerekmez.</li>
+      <li><strong>Karşı taraf 48 saatte ödemezse:</strong> Ücretin tamamı kendiliğinden iade edilir.</li>
+      <li><strong>Numaralar açıldıktan sonra, taşıma başlamadan iptal:</strong> Komisyonun %50'si iade.</li>
       <li><strong>Taşıma başladıktan sonra:</strong> İade yapılmaz.</li>
       <li><strong>Tırcı gelmezse:</strong> Müşteri komisyonu 5 iş gününde tam iade.</li>
       <li><strong>İade süresi:</strong> Bankaya bağlı olarak 5–10 iş günü.</li>

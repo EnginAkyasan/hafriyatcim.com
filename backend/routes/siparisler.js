@@ -298,6 +298,10 @@ router.put('/:id/durum', authMiddleware, async (req, res) => {
       });
     }
 
+    if (!siparis.iletisim_acildi) {
+      return res.status(400).json({ hata: 'İş, iki taraf da ücretini ödeyince başlar.' });
+    }
+
     // Geçerli durum kontrolü
     const { durum } = req.body;
     if (!durum || !SURUCU_DURUMLARI.includes(durum)) {
@@ -414,6 +418,9 @@ router.put('/:id/tamamla', authMiddleware, async (req, res) => {
     // Zaten tamamlanmışsa tekrar onaylanamaz
     if (siparis.durum === 'TAMAMLANDI') {
       return res.status(400).json({ hata: 'Sipariş zaten tamamlanmış.' });
+    }
+    if (siparis.durum === 'IPTAL' || !siparis.iletisim_acildi) {
+      return res.status(400).json({ hata: 'Bu iş başlamadığı için tamamlanamaz.' });
     }
 
     // Onay alanını güncelle

@@ -7,7 +7,7 @@ const DB_DIR = path.join(__dirname);
 const COLLECTIONS = [
   'users', 'refresh_tokens', 'ilanlar', 'teklifler',
   'siparisler', 'mesajlar', 'bildirimler', 'odemeler',
-  'odeme_bekleyenler', 'puanlar', 'konumlar'
+  'odeme_bekleyenler', 'iadeler', 'puanlar', 'konumlar'
 ];
 
 const stores = {};

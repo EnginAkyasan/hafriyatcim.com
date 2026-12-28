@@ -128,12 +128,14 @@ async function sendTeklifGeldi(musteriTelefon, surucu, fiyat, ilanBaslik) {
  * @param {string} suruculTelefon
  * @param {{ad: string}} musteri
  * @param {string} ilanBaslik
+ * @param {string} sonOdeme - okunur tarih
  */
-async function sendIsiAlDavet(suruculTelefon, musteri, ilanBaslik) {
+async function sendIsiAlDavet(suruculTelefon, musteri, ilanBaslik, sonOdeme) {
   const mesaj = `🎉 İŞ TEKLİFİ - hafriyatcim.com\n` +
     `"${ilanBaslik}" ilanını almak ister misiniz?\n` +
     `İş sahibi: ${musteri.ad || 'İnşaat Firması'}\n` +
     `Kabul etmek için giriş yapın ve "İşi Al" butonuna tıklayın.\n` +
+    `Son ödeme: ${sonOdeme}\n` +
     `hafriyatcim.com`;
 
   return sendSMS(suruculTelefon, mesaj);

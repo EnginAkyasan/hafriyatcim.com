@@ -103,6 +103,7 @@
     <li><strong>Müşteri</strong>, "İşi Ver" butonuna tıklayarak ödeme ekranına yönlendirilir.</li>
     <li><strong>Sürücü</strong>, Müşteri ödemesi tamamlandıktan sonra "İşi Al" ekranında kendi Platform Ücretini öder.</li>
     <li>Her iki tarafın ödemesinin tamamlanmasının ardından SMS aracılığıyla karşılıklı telefon numaraları paylaşılır ve Sipariş süreci başlar.</li>
+    <li>Sürücü, Müşteri'nin ödemesinden itibaren 48 saat içinde (makine kiralamada en geç başlangıç gününün sonuna kadar) kendi ücretini ödemezse Sipariş kapanır ve Müşteri'nin ödediği Platform Ücreti'nin <strong>tamamı</strong> iade edilir.</li>
     <li>Platform Ücreti, taşıma işleminin bedelini değil; yalnızca Eşleşme altyapısının, dijital iş takibinin ve telefon paylaşım hizmetinin karşılığını oluşturmaktadır.</li>
   </ul>
   <p>
@@ -116,7 +117,7 @@
     Tüm ödemeler, iyzico Ödeme Hizmetleri A.Ş. altyapısı üzerinden 3D Secure yöntemiyle
     gerçekleştirilmektedir. Platform; Visa, Mastercard ve Amerikan Express logolu kredi
     kartlarını kabul etmektedir. Ödeme onayı, iyzico tarafından gerçek zamanlı olarak
-    iletilmekte; başarılı ödeme anında Sipariş kaydı aktif hale geçmektedir.
+    iletilmekte; Sipariş, iki tarafın ödemesi de tamamlandığında aktif hale geçmektedir.
   </p>
   <p>
     Ödeme işlemi tamamlanmadan önce kullanıcıya ödeme tutarı, KDV dağılımı ve platform
@@ -317,17 +318,23 @@
     ve ifası tamamlanan hizmetlerde cayma hakkı kullanılamaz.</strong>
   </p>
   <p>
-    hafriyatcim.com Platform Ücreti, ödeme tamamlandığı anda hizmetin ifasına
-    başlandığı anlamına gelir; zira:
+    hafriyatcim.com'da hizmet, iki taraf da Platform Ücretini ödediğinde ifa edilir. Bu anda:
   </p>
   <ul>
-    <li>Karşı tarafın telefon numarası SMS ile anında iletilmektedir.</li>
+    <li>Tarafların telefon numaraları panelde açılmakta ve SMS ile birbirlerine iletilmektedir.</li>
     <li>Sipariş kaydı aktif hale geçmekte ve takip özellikleri açılmaktadır.</li>
     <li>Eşleşmenin kriptografik kaydı sistemde kalıcı olarak oluşmaktadır.</li>
   </ul>
   <p>
     Kullanıcı, ödeme ekranında onay vererek bu cayma hakkı istisnasını açıkça kabul
-    etmektedir. Bu nedenle ödeme sonrasında iade talebinde bulunulamaz.
+    etmektedir. Bu nedenle numaralar açıldıktan sonra cayma hakkı kullanılamaz; bu aşamadan
+    sonraki iadeler <a href="iptal-iade.html">İptal ve İade Politikası</a>'na tabidir.
+  </p>
+  <p>
+    <strong>Karşı taraf ödemezse:</strong> Müşteri ödedikten sonra Sürücü 48 saat içinde
+    (makine kiralamada en geç başlangıç gününün sonuna kadar) kendi ücretini ödemezse hizmet ifa
+    edilmemiş sayılır. Müşteri'nin ödediği ücretin tamamı, başvuru gerekmeden ve kesinti
+    yapılmadan ödemenin yapıldığı karta iade edilir.
   </p>
   <p>
     <strong>İstisna:</strong> Eşleşme gerçekleşmesine karşın Platform'dan kaynaklanan

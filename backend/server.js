@@ -169,6 +169,7 @@ db.init().then(seedAdmin).then(() => {
     console.log(`   🔧 Ortam: ${process.env.NODE_ENV || 'development'}`);
     console.log('═══════════════════════════════════════════════');
     console.log('');
+    require('./services/iade').baslat(io);
   });
 }).catch(err => {
   console.error('❌ Veritabanı başlatılamadı:', err);
