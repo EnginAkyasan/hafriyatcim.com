@@ -3,7 +3,7 @@
 /* Kazı sahnesi */
 .kazi { display: flex; flex-direction: column; min-height: max(100svh, 700px); }
 .sahne { position: relative; flex: 1 1 auto; min-height: 430px; overflow: hidden; background: #2a1710 url(../gorsel/saha.webp) 72% 40% / cover; color: var(--beyaz); }
-.sahne::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(100deg, rgb(14 9 7 / .66), rgb(14 9 7 / .30) 36%, transparent 58%), linear-gradient(0deg, rgb(23 14 10 / .85), transparent 22%), linear-gradient(180deg, rgb(14 9 7 / .62), transparent 17%); }
+.sahne::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(100deg, rgb(14 9 7 / .74), rgb(14 9 7 / .56) 34%, transparent 62%), linear-gradient(0deg, rgb(23 14 10 / .85), transparent 22%), linear-gradient(180deg, rgb(14 9 7 / .80), rgb(14 9 7 / .62) 9%, transparent 24%); }
 .sahne canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .baslik { position: relative; z-index: 2; padding: clamp(92px, 13vh, 132px) var(--ic) 0; max-width: 800px; pointer-events: none; }
 h1 { font-size: clamp(46px, 6.5vw, 104px); max-width: 7.6em; }
@@ -32,9 +32,11 @@ h1 { font-size: clamp(46px, 6.5vw, 104px); max-width: 7.6em; }
 .ver p { margin-top: 12px; font-size: 14px; line-height: 1.4; color: var(--sis); }
 
 /* Makineler */
-.makineler { position: relative; background: #0b0706; color: var(--beyaz); height: max(100svh, 720px); overflow: hidden; }
+.makineler { display: block; position: relative; background: #0b0706; color: var(--beyaz); height: max(100svh, 720px); overflow: hidden; }
 .makineler canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
 .makineler canvas:active { cursor: grabbing; }
+#makineResim { position: absolute; inset: 0 0 auto auto; z-index: 0; top: 0; height: 100%; width: 72%; object-fit: cover; -webkit-mask-image: linear-gradient(90deg, transparent, #000 34%); mask-image: linear-gradient(90deg, transparent, #000 34%); }
+.kose[hidden] { display: none; }
 .makine-ic { position: relative; height: 100%; max-width: 1500px; margin: 0 auto; padding: clamp(40px, 8vh, 90px) var(--ic) clamp(30px, 5vh, 56px); display: flex; flex-direction: column; justify-content: space-between; gap: 20px; pointer-events: none; }
 .liste { display: flex; flex-direction: column; align-items: flex-start; }
 .liste button { pointer-events: auto; border: 0; background: none; padding: 3px 0; text-align: left; font: 800 clamp(34px, min(4.8vw, 8vh), 74px)/1 Archivo, "Arial Narrow", Arial, sans-serif; font-stretch: 68%; letter-spacing: -.012em; color: #8d8078; cursor: pointer; transition: color .15s; }
@@ -102,14 +104,14 @@ h1 { font-size: clamp(46px, 6.5vw, 104px); max-width: 7.6em; }
 /* Telefon */
 @media (max-width: 760px) {
   .kazi { min-height: 0; } .sahne { flex: none; height: 86svh; min-height: 590px; max-height: 760px; }
-  .sahne::after { background: linear-gradient(180deg, rgb(14 9 7 / .78), rgb(14 9 7 / .55) 30%, transparent 52%), linear-gradient(0deg, rgb(23 14 10 / .85), transparent 16%); }
+  .sahne::after { background: linear-gradient(180deg, rgb(14 9 7 / .82), rgb(14 9 7 / .72) 32%, transparent 52%), linear-gradient(0deg, rgb(23 14 10 / .85), transparent 16%); }
   .baslik { padding-top: 82px; } .baslik p { font-size: 16.5px; margin-top: 12px; } h1 { font-size: clamp(44px, 13.4vw, 64px); }
   .olcu { font-size: 16px; } .kose span { left: 50%; top: 52px; transform: translateX(-50%); }
   .hesap { grid-template-columns: minmax(0, 1fr); gap: 26px; padding-block: 24px 34px; }
   .girdi { gap: 12px 18px; } .girdi .ray, .girdi .secim, .girdi .secim + .secim { grid-column: 1 / -1; }
   .buyuk strong { font-size: 104px; } .sonuc { gap: 20px; grid-template-columns: minmax(0, 1fr); }
   .ver { display: block; } .ver p { margin-top: 12px; }
-  .makineler { height: auto; } .makineler canvas { position: relative; height: 62svh; min-height: 380px; }
+  .makineler { height: auto; } .makineler canvas { position: relative; height: 62svh; min-height: 380px; } #makineResim { position: relative; display: block; width: 100%; height: auto; -webkit-mask-image: none; mask-image: none; } #makineResim[hidden] { display: none; }
   .makine-ic { height: auto; padding-top: 0; gap: 22px; } .liste { flex-direction: row; overflow-x: auto; gap: 22px; margin-inline: calc(var(--ic) * -1); padding-inline: var(--ic); pointer-events: auto; scrollbar-width: none; order: -1; }
   .liste button { white-space: nowrap; flex: none; font-size: 34px; padding: 8px 0; } .kunye { max-width: none; }
   .iki, .isler .iki, .yatan-ic { grid-template-columns: minmax(0, 1fr); } .isler .iki { justify-items: start; }

@@ -49,16 +49,17 @@ try {
       yerlestir(kose, p.kose, gor); kose.style.pointerEvents = gor ? 'auto' : 'none';
     },
   });
-  const duzen = () => { saha.kaymaX = innerWidth > 760 ? .34 : -.12; saha.kaymaY = innerWidth > 760 ? -.2 : -.42; saha.kaydir = Math.max(0, scrollY / ($('sahne').offsetHeight*1.15)); saha.iste(); };
+  $('kaziKanvas').addEventListener('kapandi', () => { saha = null; kose.hidden = true; for (const e of Object.values(etiketEl)) e.hidden = true; });
+  const duzen = () => { if (!saha) return; saha.kaymaX = innerWidth > 760 ? .34 : -.12; saha.kaymaY = innerWidth > 760 ? -.2 : -.42; saha.kaydir = Math.max(0, scrollY / ($('sahne').offsetHeight*1.15)); saha.iste(); };
   addEventListener('scroll', duzen, { passive: true }); addEventListener('resize', duzen); duzen();
-  $('sahne').addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && !saha.tutuluyor) saha.fare = [e.clientX/innerWidth*2-1, e.clientY/innerHeight*2-1]; });
+  $('sahne').addEventListener('pointermove', e => { if (saha && e.pointerType === 'mouse' && !saha.tutuluyor) saha.fare = [e.clientX/innerWidth*2-1, e.clientY/innerHeight*2-1]; });
   // köşeden çekerek çizme
   kose.addEventListener('pointerdown', e => { kose.setPointerCapture(e.pointerId); saha.tutuluyor = true; kose.classList.add('kullanildi'); e.preventDefault(); });
   kose.addEventListener('pointermove', e => {
-    if (!saha.tutuluyor) return; const r = $('kaziKanvas').getBoundingClientRect(), [x, z] = saha.zemin(e.clientX - r.left, e.clientY - r.top);
+    if (!saha?.tutuluyor) return; const r = $('kaziKanvas').getBoundingClientRect(), [x, z] = saha.zemin(e.clientX - r.left, e.clientY - r.top);
     if (isFinite(x) && isFinite(z)) { g.en.value = Math.abs(x)*2; g.boy.value = Math.abs(z)*2; hesapla(); }
   });
-  const birak = () => { saha.tutuluyor = false; saha.iste(); };
+  const birak = () => { if (!saha) return; saha.tutuluyor = false; saha.iste(); };
   kose.addEventListener('pointerup', birak); kose.addEventListener('pointercancel', birak);
 } catch (e) { console.warn('3B sahne açılamadı:', e.message); kose.hidden = true; }
 hesapla();
@@ -72,7 +73,7 @@ const MAKINE = [
   ['vinc', 'Mobil vinç', 'Demir, kalıp ve makine montajını kaldırır.', [['Sınıf', '50 ton'], ['Ana bom', '40 m']], 'Vinç ilanlarını gör'],
   ['mikser', 'Beton mikseri', 'Çukur bitince temel betonunu getirir.', [['Kazan', '8–12 m³']], 'Mikser ilanlarını gör'],
 ];
-let vitrin = null; const liste = $('makineListe');
+let vitrin = null, durgun = false; const liste = $('makineListe'), resim = $('makineResim');
 function makineSec(i, odak) {
   const [ad, , ne, deger, link] = MAKINE[i];
   [...liste.children].forEach((b, j) => { b.setAttribute('aria-selected', j === i); b.tabIndex = j === i ? 0 : -1; });
@@ -80,7 +81,7 @@ function makineSec(i, odak) {
   if (kisa) liste.scrollTo({ left: liste.children[i].offsetLeft - 18, behavior: 'smooth' });
   $('kNe').textContent = ne; $('kLink').textContent = link; $('kLink').href = 'ilanlar.html?arac=' + ad;
   $('kDeger').replaceChildren(...deger.map(([a, b]) => { const d = document.createElement('div'), t = document.createElement('dt'), v = document.createElement('dd'); t.textContent = a; v.textContent = b; d.append(t, v); return d; }));
-  vitrin?.sec(ad);
+  vitrin?.sec(ad); if (durgun) { resim.src = `gorsel/${ad}.webp`; resim.alt = MAKINE[i][1]; }
 }
 liste.innerHTML = MAKINE.map(m => `<button type="button" role="tab" aria-controls="kunye">${m[1]}</button>`).join('');
 [...liste.children].forEach((b, i) => b.addEventListener('click', () => makineSec(i)));
@@ -89,15 +90,18 @@ makineSec(0);
 // ikinci sahne, yaklaşınca kurulur
 new IntersectionObserver(([e], o) => {
   if (!e.isIntersecting) return; o.disconnect();
+  const k = $('makineKanvas'), secili = () => [...liste.children].findIndex(b => b.getAttribute('aria-selected') === 'true');
+  // 3B çalışmıyorsa aynı makinenin hazır görseli durur
+  const dondur = () => { vitrin = null; durgun = true; k.hidden = true; resim.hidden = false; makineSec(secili()); };
+  k.addEventListener('kapandi', dondur);
   try {
-    const k = $('makineKanvas'), secili = [...liste.children].findIndex(b => b.getAttribute('aria-selected') === 'true');
-    vitrin = new MakineSahnesi(k, { ilk: MAKINE[secili][0] });
-    const d = () => { vitrin.kaymaX = innerWidth > 760 ? .36 : 0; vitrin.kaymaY = innerWidth > 760 ? -.12 : 0; vitrin.iste(); }; d(); addEventListener('resize', d);
+    vitrin = new MakineSahnesi(k, { ilk: MAKINE[secili()][0] });
+    const d = () => { if (!vitrin) return; vitrin.kaymaX = innerWidth > 760 ? .36 : 0; vitrin.kaymaY = innerWidth > 760 ? -.12 : 0; vitrin.iste(); }; d(); addEventListener('resize', d);
     let x0 = 0, t0 = 0;
     k.addEventListener('pointerdown', e => { vitrin.tut = true; vitrin.hiz = 0; x0 = e.clientX; t0 = e.timeStamp; k.setPointerCapture(e.pointerId); });
-    k.addEventListener('pointermove', e => { if (!vitrin.tut) return; const f = (e.clientX - x0)*.008; vitrin.aci += f; vitrin.hiz = f/Math.max(.008, (e.timeStamp - t0)/1000); x0 = e.clientX; t0 = e.timeStamp; vitrin.iste(); });
-    for (const n of ['pointerup', 'pointercancel']) k.addEventListener(n, () => { vitrin.tut = false; });
-  } catch (e) { console.warn('Katalog sahnesi açılamadı:', e.message); }
+    k.addEventListener('pointermove', e => { if (!vitrin?.tut) return; const f = (e.clientX - x0)*.008; vitrin.aci += f; vitrin.hiz = f/Math.max(.008, (e.timeStamp - t0)/1000); x0 = e.clientX; t0 = e.timeStamp; vitrin.iste(); });
+    for (const n of ['pointerup', 'pointercancel']) k.addEventListener(n, () => { if (vitrin) vitrin.tut = false; });
+  } catch (e) { console.warn('Katalog sahnesi açılamadı:', e.message); dondur(); }
 }, { rootMargin: '900px' }).observe($('makineler'));
 
 // ── Numara açılması ── (gösterim amaçlı, gerçek olmayan numara)
