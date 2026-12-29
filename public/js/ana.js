@@ -1,4 +1,4 @@
-import { KaziSahnesi, MakineSahnesi } from './saha.js';
+import { KaziSahnesi, MakineSahnesi, ucBoyutVar } from './saha.js';
 
 const $ = id => document.getElementById(id);
 const tr = (n, k = 0) => n.toLocaleString('tr-TR', { maximumFractionDigits: k });
@@ -40,16 +40,18 @@ $('hesap').addEventListener('submit', e => {
 });
 
 // ── Kazı sahnesi ──
+// Sayfa hazır kareyle açılır. Canlı çukur, düğmeye basınca ya da ilk ölçü değişince onun üstünde kurulur.
 const yerlestir = (el, [x, y], gor) => { el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; el.style.opacity = gor ? 1 : 0; };
-const etiketEl = { en: $('oEn'), boy: $('oBoy'), der: $('oDer') }, kose = $('kose');
-try {
+const etiketEl = { en: $('oEn'), boy: $('oBoy'), der: $('oDer') }, kose = $('kose'), canliAc = $('canliAc');
+function sahneKur() {
   saha = new KaziSahnesi($('kaziKanvas'), {
     etiket(p, gor) {
+      if (!$('sahne').classList.contains('canli')) requestAnimationFrame(() => $('sahne').classList.add('canli'));
       for (const k in etiketEl) yerlestir(etiketEl[k], [p[k][0] - (k === 'en' ? 30 : k === 'der' ? 40 : -10), p[k][1] - (k === 'der' ? 46 : -4)], gor);
       yerlestir(kose, p.kose, gor); kose.style.pointerEvents = gor ? 'auto' : 'none';
     },
   });
-  $('kaziKanvas').addEventListener('kapandi', () => { saha = null; kose.hidden = true; for (const e of Object.values(etiketEl)) e.hidden = true; });
+  $('kaziKanvas').addEventListener('kapandi', () => { saha = null; $('sahne').classList.remove('canli'); kose.hidden = true; for (const e of Object.values(etiketEl)) e.hidden = true; });
   const duzen = () => { if (!saha) return; saha.kaymaX = innerWidth > 760 ? .34 : -.12; saha.kaymaY = innerWidth > 760 ? -.2 : -.42; saha.kaydir = Math.max(0, scrollY / ($('sahne').offsetHeight*1.15)); saha.iste(); };
   addEventListener('scroll', duzen, { passive: true }); addEventListener('resize', duzen); duzen();
   $('sahne').addEventListener('pointermove', e => { if (saha && e.pointerType === 'mouse' && !saha.tutuluyor) saha.fare = [e.clientX/innerWidth*2-1, e.clientY/innerHeight*2-1]; });
@@ -61,7 +63,18 @@ try {
   });
   const birak = () => { if (!saha) return; saha.tutuluyor = false; saha.iste(); };
   kose.addEventListener('pointerup', birak); kose.addEventListener('pointercancel', birak);
-} catch (e) { console.warn('3B sahne açılamadı:', e.message); kose.hidden = true; }
+}
+let denendi = !ucBoyutVar(); canliAc.hidden = denendi; if (denendi) kose.hidden = true;
+function sahneAc() {
+  if (denendi) return; denendi = true; canliAc.disabled = true; canliAc.textContent = 'Açılıyor…';
+  // kurulum ana iş parçacığını kısa süre tutar: önce yazı ekrana gelsin
+  requestAnimationFrame(() => setTimeout(() => {
+    try { sahneKur(); hesapla(); } catch (e) { console.warn('3B sahne açılamadı:', e.message); saha = null; kose.hidden = true; }
+    canliAc.hidden = true;
+  }));
+}
+canliAc.addEventListener('click', () => { sahneAc(); g.en.focus({ preventScroll: true }); });
+for (const r of Object.values(g)) r.addEventListener('change', sahneAc);
 hesapla();
 
 // ── Makine kataloğu ──

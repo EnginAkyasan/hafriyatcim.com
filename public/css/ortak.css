@@ -76,8 +76,9 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 30px; border-radius: 
 
 /* İç sayfa iskeleti */
 .icsayfa { background: var(--beton); min-height: 100svh; display: flex; flex-direction: column; } .icsayfa main { flex: 1; }
-.bant { position: relative; background: var(--gece) url(../gorsel/saha.webp) 60% 34% / cover; color: var(--beyaz); padding: clamp(104px, 15vh, 150px) 0 clamp(46px, 7vh, 72px); isolation: isolate; }
+.bant { position: relative; background: var(--gece) url(../gorsel/sokak.webp) 60% 38% / cover; color: var(--beyaz); padding: clamp(104px, 15vh, 150px) 0 clamp(46px, 7vh, 72px); isolation: isolate; }
 .bant::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(95deg, rgb(14 9 7 / .88), rgb(14 9 7 / .55) 48%, rgb(14 9 7 / .12) 78%), linear-gradient(180deg, rgb(14 9 7 / .6), transparent 40%); }
+@media (max-width: 760px) { .bant::before { background: linear-gradient(180deg, rgb(14 9 7 / .78), rgb(14 9 7 / .66)); } }
 .bant h1 { font-size: clamp(42px, 5.6vw, 84px); max-width: 13em; overflow-wrap: anywhere; } .bant p { margin-top: 14px; max-width: 36em; font-size: 18px; font-weight: 550; }
 .bant .kesit { color: var(--beton); bottom: -1px; }
 .bant.ince { padding-bottom: 40px; } .bant.ince h1 { font-size: clamp(38px, 4.4vw, 64px); }
@@ -170,7 +171,7 @@ dialog h2 { font-size: 34px; font-stretch: 76%; margin-bottom: 12px; } dialog .d
 .onizleme .ilan { grid-template-columns: minmax(0, 1fr); } .onizleme .resim { min-height: 210px; } .onizleme .sag { padding: 0 22px 20px; justify-items: start; text-align: left; } .onizleme .ilan .orta { padding-bottom: 8px; }
 
 /* Giriş */
-.kapi { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(420px, 1fr); min-height: 100svh; } .kapi-gorsel { background: linear-gradient(180deg, rgb(14 9 7 / .62), transparent 26%), url(../gorsel/saha.webp) 66% 50% / cover; }
+.kapi { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(420px, 1fr); min-height: 100svh; } .kapi-gorsel { background: linear-gradient(180deg, rgb(14 9 7 / .86), rgb(14 9 7 / .6) 9%, transparent 28%), url(../gorsel/sokak.webp) 74% 50% / cover; }
 .kapi-ic { padding: 104px clamp(20px, 5vw, 80px) 48px; max-width: 640px; display: grid; gap: 22px; align-content: start; } .kapi-ic h1 { font-size: clamp(42px, 4vw, 60px); }
 .sifre { position: relative; display: block; } .sifre input { padding-right: 92px; } .goster { position: absolute; right: 4px; top: 4px; bottom: 4px; padding: 0 12px; border: 0; background: none; font: 650 15px Archivo, Arial, sans-serif; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .veya { display: flex; align-items: center; gap: 14px; } .veya::before, .veya::after { content: ""; flex: 1; height: 1.5px; background: #cfcac5; }
@@ -214,4 +215,4 @@ dialog h2 { font-size: 34px; font-stretch: 76%; margin-bottom: 12px; } dialog .d
 @media (max-width: 760px) { .sohbet { grid-template-columns: minmax(0, 1fr); } .sohbet.acik .kisiler, .sohbet-bos { display: none; } .yazis { height: 72svh; } .yazis-geri { display: inline-block; margin-bottom: 8px; font-weight: 650; } .adimlar { font-size: 0; margin-bottom: 14px; } .adimlar .simdi { font-size: 15px; white-space: nowrap; } .is-ust { flex-direction: column; } .yazilar { grid-template-columns: minmax(0, 1fr); } .takip { grid-template-columns: minmax(0, 1fr); } .harita { height: 52svh; } }
 #alan > * + * { margin-top: 18px; } body:has(.kapi) .ust nav { display: none; } body:has(.kapi) .ust-sag { margin-left: auto; }
 .tamekran .ic { width: 100%; box-sizing: border-box; } .tamekran .kesit { display: none; }
-@media (max-width: 940px) { .kapi-gorsel { background: linear-gradient(180deg, rgb(14 9 7 / .85), rgb(14 9 7 / .15) 75%), url(../gorsel/saha.webp) 72% 62% / cover; } }
+@media (max-width: 940px) { .kapi-gorsel { background: linear-gradient(180deg, rgb(14 9 7 / .85), rgb(14 9 7 / .15) 75%), url(../gorsel/sokak.webp) 72% 40% / cover; } }

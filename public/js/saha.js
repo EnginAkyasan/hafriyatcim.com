@@ -78,6 +78,8 @@ function kartBak() {
   if (!kartVar) throw new Error('ekran kartı hızlandırması yok');
 }
 
+export const ucBoyutVar = () => { try { kartBak(); return true; } catch { return false; } };
+
 // ── Ortak motor ──
 class Motor {
   constructor(kanvas, { pozlama = 1, parlama = [.35, .5, 1], egri = THREE.ACESFilmicToneMapping, ...film }) {

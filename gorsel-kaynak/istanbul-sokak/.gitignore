@@ -1,0 +1,8 @@
+.venv/
+*.blend
+*.blend1
+bayrak.png
+onizleme.png
+son.png
+istanbul-sokak.png
+__pycache__/
